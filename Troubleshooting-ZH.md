@@ -41,7 +41,11 @@ cli-remote update
 cli-remote daemon status
 ```
 
-若 `cli-remote --version` 已更新，但服务还运行旧版本，请检查活跃实例和等待重连的实例。正常结束它们后，服务会在空闲时切换。确认某个实例可以中断时，才使用 `cli-remote daemon kill <id>`，其中 ID 来自 `daemon status`。
+若 `cli-remote --version` 比守护进程版本新，先查看 `daemon status` 中的实例和重载状态。
+
+- **首次从 v0.1.13 或更早版本升级**时，旧版进程可能一直保留空闲连接。确认任务结束后，请在客户端关闭对应会话，再检查守护进程版本。
+- **两端均已升级到 v0.1.14 后**，后续升级或回滚会通知工作机自动关闭空闲连接。显示 `reload pending` 时，先等待运行中的任务、审批、后台命令和查询结束。断线的实例会等待重连，默认最多 30 分钟。
+- 只有在确认可以中断指定实例时才使用 `cli-remote daemon kill <id>`。实例 ID 来自 `daemon status`。
 
 **再到工作机同步和检查。**
 

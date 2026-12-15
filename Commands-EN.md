@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.1.13**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.1.14**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -179,6 +179,10 @@ Install, update and rollback require confirmation. Use `--yes` for explicit appr
 | Center | `cli-remote daemon kill <id>` | Terminate one instance. Use its ID from `daemon status`. |
 | Center | `cli-remote daemon stop` | Stop the daemon, affecting all instances. |
 | Center | `cli-remote daemon uninstall` | Uninstall the service and clear the center role. |
+
+**Idle connections during updates.** When the center requests a reload for an update or rollback, the worker checks local task state once per second. It closes the connection after two consecutive idle checks. This adds no SSH requests. Reopen saved sessions on the original worker in the same project.
+
+`reload pending` means the daemon is waiting to switch versions. A `running` instance is connected and may already be idle. Allow running tasks, approvals and cancellations to finish. Detached instances keep their usual reconnection window.
 
 ## cleanup
 

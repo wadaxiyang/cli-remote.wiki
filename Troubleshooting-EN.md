@@ -41,7 +41,11 @@ cli-remote update
 cli-remote daemon status
 ```
 
-If `cli-remote --version` is newer than the daemon, look for active or detached instances. Close them normally so the daemon can switch when idle. Use `cli-remote daemon kill <id>` only if you can interrupt the instance. Take the ID from `daemon status`.
+If `cli-remote --version` is newer than the running daemon, check the instances and reload status in `daemon status`.
+
+- **On the first upgrade from v0.1.13 or earlier**, older processes may keep idle connections open. Once work has finished, close those sessions in the client and check the daemon version again.
+- **After both machines run v0.1.14**, future updates and rollbacks ask workers to close idle connections automatically. If you see `reload pending`, allow tasks, approvals, background commands and queries to finish. Detached instances wait up to 30 minutes by default for the worker to reconnect.
+- Use `cli-remote daemon kill <id>` only if you can interrupt that instance. Take the ID from `daemon status`.
 
 **Then sync and verify the worker.**
 

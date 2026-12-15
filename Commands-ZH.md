@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.1.13**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.1.14**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -179,6 +179,10 @@ Paseo 插件 v1.1.11 优先使用中心机列表。Codex 和 DSH 沿用各自的
 | 中心机 | `cli-remote daemon kill <id>` | 强制终止指定实例。使用 `daemon status` 输出的实例 ID。 |
 | 中心机 | `cli-remote daemon stop` | 停止守护进程，影响全部实例。 |
 | 中心机 | `cli-remote daemon uninstall` | 卸载服务并清除中心机角色。 |
+
+**更新时自动释放空闲连接。** 中心机升级或回滚时，工作机收到重载通知后才开始每秒在本地检查任务状态。连续两次确认空闲后，工作机会关闭连接。这个检查不增加 SSH 请求。可在原工作机和项目重新打开历史会话。
+
+`reload pending` 表示守护进程还在等待切换版本。`running` 表示实例已连接，任务可能已经结束。请等正在执行、等待审批或取消中的任务结束。断线实例按原有期限等待重连。
 
 ## cleanup
 
