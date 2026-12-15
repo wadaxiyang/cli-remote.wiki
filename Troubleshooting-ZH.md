@@ -21,6 +21,7 @@ SSH 失败时检查工作机的账号、端口、密钥和跳板机配置。SSH 
 ```sh
 cli-remote --version
 cli-remote grok doctor
+cli-remote models grok --refresh
 cli-remote usage grok --refresh
 paseo plugin ls cli-remote
 ```
@@ -28,6 +29,8 @@ paseo plugin ls cli-remote
 - 如果旧启动器拒绝 `--mode`，请按下一节更新两端，再在工作机运行 `paseo plugin update cli-remote`。v1.1.9 修复了旧启动器影响模型发现的问题。
 - 如果版本匹配且后端检查正常，核对插件配置的 CLI 路径、中心机别名和运行用户，然后在模型菜单重试。额度查询只验证账号接口，不能证明模型列表正常。
 - 如果手动启动 `cli-remote grok` 后终端没有提示符，它可能正在等待 ACP 请求。请使用带 `doctor` 的命令做连通性检查。
+- 如果模型或额度标有 `STALE`，请查看查询时间。检查中心机的网络、守护进程和 Grok 登录状态，再用 `--refresh` 重试。
+- 如果 Claude 默认值与预期不同，在同一工作机项目目录比较 `cli-remote models cc --refresh` 和 `cli-remote models cc --global --refresh`。只有项目结果不同时，先检查 `.claude/settings.json` 和 `.claude/settings.local.json`。两条都失败时，检查 SSH 连接和中心机上的 `cli-remote daemon status`。
 
 ## 更新后两端版本不同
 
@@ -67,7 +70,7 @@ cli-remote doctor --json
 | `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
 | `status` | 当前判断。匹配已验证推荐时可以是 `verified` |
 
-例如，v0.1.12 的 Claude `tested` 固定为 `2.1.346`。刷新推荐后，`installed` 和 `recommended` 可以同时为 `2.1.347`。此时无需降级。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+v0.1.13 内嵌的 Claude 测试基线为 `2.1.347`。旧版 v0.1.12 的 Claude `tested` 固定为 `2.1.346`。刷新推荐后，`installed` 和 `recommended` 可以同时为 `2.1.347`。此时无需降级。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
 
 ## Codex 版本或沙箱报错
 

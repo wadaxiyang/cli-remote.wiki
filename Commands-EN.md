@@ -1,8 +1,8 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.1.12**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.1.13**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
-[Binding and status](#init) · [Launch and permissions](#acp) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
+[Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
 <details>
 <summary>Show exact command syntax from cli-remote --help</summary>
@@ -23,6 +23,8 @@ cli-remote cli rollback <backend> [--yes]
 cli-remote cleanup [--apply] [--json]
 cli-remote workers [--json | remove <id>]
 cli-remote unbind
+cli-remote models cc [--host <host>] [--global] [--json] [--refresh]
+cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
@@ -81,6 +83,23 @@ All four backends accept `--host <host>`, `--daemon` and `--mode <mode>`. Reserv
 
 > **Trusted projects only.** Codex `--full-access` is shorthand for `--mode full-access` and disables sandboxing and command approvals. Grok and DSH `full-access` also bypass worker tool approval. Resuming Grok or DSH restores the saved mode, falling back to `auto`. Upstream Auto review can consume additional quota.
 
+## models
+
+**Models and thinking levels.** Run these commands from the project directory on the worker. The center queries the official ACP adapter without sending a chat message. A star (`*`) marks the default model. Brackets such as `[high]` mark a model’s default thinking level.
+
+| Command | Purpose |
+| --- | --- |
+| `cli-remote models cc` | Show Claude models with the current project’s settings applied. |
+| `cli-remote models cc --global` | Ignore worker project preferences and show the center’s global defaults. |
+| `cli-remote models grok` | List Grok models and their thinking levels. |
+| `cli-remote models grok --host devbox --refresh --json` | Request a fresh JSON response from a specific center. Claude also accepts these three flags. |
+
+The worker uses the Claude SDK to merge `.claude/settings.json` and `.claude/settings.local.json`. It sends only filtered preferences and a project identifier. New sessions use project defaults unless you select a value explicitly. Resumed sessions keep their saved choices.
+
+The center combines concurrent requests for the same list and caches results for five minutes. Claude caches are separate for each worker, project and set of effective preferences. Grok shares a list across workers on the same center. After one retry, a temporary failure may return a result up to ten minutes old marked `STALE`. Check `observedAt` and `staleReason` in JSON. Authentication failures return an error.
+
+Paseo plugin v1.1.11 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
+
 ## usage
 
 **Usage and balances.** Omit the backend to query all, or select `cc`, `codex`, `grok` or `dsh`.
@@ -89,6 +108,8 @@ All four backends accept `--host <host>`, `--daemon` and `--mode <mode>`. Reserv
 | --- | --- | --- |
 | Either | `cli-remote usage [<backend>] [--refresh] [--json]` | Use the short-lived cache or force a refresh. A successful exit can mean only one backend succeeded. |
 | Either | `cli-remote usage dsh --host devbox --refresh` | Refresh the DeepSeek balance on a specific center. |
+
+Use Paseo’s built-in **Usage** view for quotas and balances. Grok usage queries retry once on temporary failures. Readings marked `STALE` are at most ten minutes old, expire at the quota reset and do not trigger low-quota alerts.
 
 ## sessions
 

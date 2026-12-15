@@ -1,8 +1,8 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.1.12**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.1.13**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
-[绑定与状态](#init) · [启动与权限](#acp) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
+[绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
 <details>
 <summary>查看完整命令语法（来自 cli-remote --help）</summary>
@@ -23,6 +23,8 @@ cli-remote cli rollback <backend> [--yes]
 cli-remote cleanup [--apply] [--json]
 cli-remote workers [--json | remove <id>]
 cli-remote unbind
+cli-remote models cc [--host <host>] [--global] [--json] [--refresh]
+cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
@@ -81,6 +83,23 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 
 > **仅限可信项目。** Codex 的 `--full-access` 等同于 `--mode full-access`，会关闭沙箱和命令审批。Grok 和 DSH 的 `full-access` 也会免除工作机工具审批。恢复这两家的历史会话时优先沿用保存的权限，无记录时用 `auto`。官方 Auto 审查可能消耗额外额度。
 
+## models
+
+**模型与思考强度。** 在工作机的项目目录运行查询。中心机通过官方 ACP 获取列表，不发送对话消息。`*` 标出默认模型，方括号标出对应模型的默认思考强度，例如 `[high]`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `cli-remote models cc` | 查看应用当前项目设置后的 Claude 列表。 |
+| `cli-remote models cc --global` | 忽略工作机项目偏好，查看中心机的全局默认值。 |
+| `cli-remote models grok` | 查看 Grok 模型和各模型的思考强度。 |
+| `cli-remote models grok --host devbox --refresh --json` | 向指定中心机请求刷新，输出 JSON。Claude 也支持这三个参数。 |
+
+工作机通过 Claude SDK 合并 `.claude/settings.json` 和 `.claude/settings.local.json`，只转发筛选后的偏好和项目标识。新会话采用项目默认值，手动选择优先。恢复会话时保留历史选择。
+
+中心机合并同一范围内的并发请求，列表缓存 5 分钟。Claude 按工作机、项目和有效设置隔离，Grok 在同一中心机共享。临时故障会自动重试一次。如果仍失败，可能返回 10 分钟内的旧结果并标注 `STALE`。JSON 中查看 `observedAt` 和 `staleReason`。登录失效会直接报错。
+
+Paseo 插件 v1.1.11 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
+
 ## usage
 
 **额度和余额。** 省略后端可查看全部，单独查询可填 `cc`、`codex`、`grok` 或 `dsh`。
@@ -89,6 +108,8 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | 两端 | `cli-remote usage [<backend>] [--refresh] [--json]` | 默认使用短时缓存。`--refresh` 重新查询。有一家查询成功时整体退出码即可为 0。 |
 | 两端 | `cli-remote usage dsh --host devbox --refresh` | 查询指定中心机的 DeepSeek 账户余额。 |
+
+在 Paseo 的原生 **Usage** 中查看额度与余额。Grok 额度查询遇到临时故障会重试一次。标有 `STALE` 的读数最多保留 10 分钟，不跨额度重置时间，也不会触发低额度提醒。
 
 ## sessions
 

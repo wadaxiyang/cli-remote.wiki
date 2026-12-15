@@ -16,6 +16,8 @@ Sign in to the vendor CLIs on the **center**. Open projects on the **worker**. W
 | --- | --- | --- |
 | 查看绑定 / Check the binding | `cli-remote status` | 两端 / Either |
 | 检查环境 / Diagnose | `cli-remote doctor` | 两端 / Either |
+| Claude 项目模型 / Claude project models | `cli-remote models cc` | 工作机项目目录 / Worker project directory |
+| Grok 模型 / Grok models | `cli-remote models grok` | 两端 / Either |
 | 查看额度 / Check usage | `cli-remote usage` | 两端 / Either |
 | 查看活跃连接 / Live connections | `cli-remote connections` | 工作机 / Worker |
 | 查找会话 / Find sessions | `cli-remote sessions` | 工作机 / Worker |
@@ -23,4 +25,4 @@ Sign in to the vendor CLIs on the **center**. Open projects on the **worker**. W
 | 检查厂商版本 / Check vendor releases | `cli-remote cli check` | 中心机 / Center |
 | 预览磁盘清理 / Preview cleanup | `cli-remote cleanup` | 两端 / Either |
 
-**CLI v0.1.12 · Paseo plugin v1.1.9**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)
+**CLI v0.1.13 · Paseo plugin v1.1.11**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)

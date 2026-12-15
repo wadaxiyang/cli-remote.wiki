@@ -21,6 +21,7 @@ Run the checks as the **Paseo Daemon** user on the worker, from the affected pro
 ```sh
 cli-remote --version
 cli-remote grok doctor
+cli-remote models grok --refresh
 cli-remote usage grok --refresh
 paseo plugin ls cli-remote
 ```
@@ -28,6 +29,8 @@ paseo plugin ls cli-remote
 - If an older launcher rejects `--mode`, update both machines as described below and run `paseo plugin update cli-remote` on the worker. Plugin v1.1.9 fixes model discovery with older launchers.
 - If versions match and the backend passes diagnostics, check the plugin’s CLI path, center alias and user. Retry in the model picker. A successful quota query only verifies the account endpoint.
 - A blank terminal after running `cli-remote grok` may mean it is waiting for ACP requests. Append `doctor` for a connectivity test.
+- If models or usage show `STALE`, check the observation time. Verify the center’s network, daemon and Grok sign-in, then retry with `--refresh`.
+- For unexpected Claude defaults, compare `cli-remote models cc --refresh` with `cli-remote models cc --global --refresh` in the same worker project directory. If only the project differs, check `.claude/settings.json` and `.claude/settings.local.json`. If both fail, check SSH and run `cli-remote daemon status` on the center.
 
 ## Versions differ after an update
 
@@ -67,7 +70,7 @@ cli-remote doctor --json
 | `recommended` | Last verified recommendation, falling back to the bundled baseline |
 | `status` | Current assessment. A match with a signed recommendation can be `verified`. |
 
-For example, v0.1.12 has a built-in Claude `tested` value of `2.1.346`. After a refresh, both `installed` and `recommended` can be `2.1.347`. No downgrade is needed. Unified Grok reports both internal and public versions. Updates compare the public version.
+The built-in Claude baseline in v0.1.13 is `2.1.347`. The older v0.1.12 has a built-in Claude `tested` value of `2.1.346`. After a refresh, both `installed` and `recommended` can be `2.1.347`. No downgrade is needed. Unified Grok reports both internal and public versions. Updates compare the public version.
 
 ## Codex version or sandbox errors
 
