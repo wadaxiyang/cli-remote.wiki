@@ -1,0 +1,93 @@
+[首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN) · [命令速查](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH)
+
+先在出现问题的工作机上进入项目目录。检查厂商 CLI 时，在中心机上使用运行 `cli-remoted` 的同一个用户。
+
+## 无法连接中心机
+
+在工作机把 `devbox` 换成实际绑定的 SSH 别名。
+
+```sh
+cli-remote status
+ssh -o BatchMode=yes devbox true
+cli-remote doctor --host devbox
+```
+
+SSH 失败时检查工作机的账号、端口、密钥和跳板机配置。SSH 成功后，在中心机检查 `cli-remote daemon status`。如果尚未初始化中心机，运行 `cli-remote init center`。
+
+## Paseo 中加载不到模型
+
+先在运行 **Paseo Daemon** 的工作机上，以相同用户、相同项目目录运行对应后端的检查。以下以 Grok 为例。
+
+```sh
+cli-remote --version
+cli-remote grok doctor
+cli-remote usage grok --refresh
+paseo plugin ls cli-remote
+```
+
+- 如果旧启动器拒绝 `--mode`，请按下一节更新两端，再在工作机运行 `paseo plugin update cli-remote`。v1.1.9 修复了旧启动器影响模型发现的问题。
+- 如果版本匹配且后端检查正常，核对插件配置的 CLI 路径、中心机别名和运行用户，然后在模型菜单重试。额度查询只验证账号接口，不能证明模型列表正常。
+- 如果手动启动 `cli-remote grok` 后终端没有提示符，它可能正在等待 ACP 请求。请使用带 `doctor` 的命令做连通性检查。
+
+## 更新后两端版本不同
+
+**先在中心机更新本体并核对服务版本。**
+
+```sh
+cli-remote update
+cli-remote daemon status
+```
+
+若 `cli-remote --version` 已更新，但服务还运行旧版本，请检查活跃实例和等待重连的实例。正常结束它们后，服务会在空闲时切换。确认某个实例可以中断时，才使用 `cli-remote daemon kill <id>`，其中 ID 来自 `daemon status`。
+
+**再到工作机同步和检查。**
+
+```sh
+cli-remote update
+cli-remote status
+cli-remote doctor
+```
+
+工作机无法访问 GitHub 或 npm 时，执行 `CLI_REMOTE_DOWNLOAD=ssh cli-remote update`。若中心机也会离线，请提前在中心机按工作机架构执行两条 [prefetch 命令](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#update)。
+
+## 已安装版本高于 tested
+
+在中心机查看实际安装和签名推荐。刷新推荐不会安装厂商 CLI。
+
+```sh
+cli-remote cli list
+cli-remote cli check cc
+cli-remote doctor --json
+```
+
+| 字段 | 如何理解 |
+| --- | --- |
+| `installed` | 守护进程实际找到的版本 |
+| `tested` | 当前 Lite 编译时内嵌的测试基线 |
+| `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
+| `status` | 当前判断。匹配已验证推荐时可以是 `verified` |
+
+例如，v0.1.12 的 Claude `tested` 固定为 `2.1.346`。刷新推荐后，`installed` 和 `recommended` 可以同时为 `2.1.347`。此时无需降级。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+
+## Codex 版本或沙箱报错
+
+1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配。需要升级时用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
+2. 在工作机执行 `cli-remote codex --daemon doctor`。若显示 `worker runtime: missing`，表示执行包尚未安装。首次启动 Codex 会安装它，之后再检查。
+3. 若显示沙箱受限，查看系统是否允许当前用户使用 bubblewrap 和用户命名空间。可用 `cli-remote doctor --backend codex --full-access` **仅检查**完全访问是否可用。此操作不会更改会话权限。
+4. 只有确信项目和命令可信时，才在新会话中选择完全访问。该模式会关闭沙箱和命令审批。[权限模式](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#mode)
+
+## 找不到历史会话
+
+```sh
+cli-remote sessions
+cli-remote sessions --all
+cli-remote connections
+```
+
+检查工作机用户、机器 ID、中心机别名和项目真实路径。更换别名或项目路径可能改变查询范围。`--all` 只扩大到本工作机在该中心机下的其他已索引项目。Paseo 的 **导入会话** 使用这个范围内的历史。实时连接与历史会话分开记录。
+
+## 磁盘空间与日志
+
+用 `cli-remote cleanup` 预览，确认后再用 `cli-remote cleanup --apply`。需要离线使用的旧 Codex 包请先重新预取以标记保留。用 `cli-remote logs --lines 100` 查看本机近期事件。
+
+[提交问题](https://github.com/wadaxiyang/cli-remote/issues)时可附两端版本、后端名称和脱敏后的诊断摘要。分享前删除令牌、SSH 地址、私有目录和对话内容。

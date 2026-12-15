@@ -1,0 +1,80 @@
+[首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [命令速查](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH)
+
+**中心机**保存登录状态并运行厂商 CLI。**工作机**保存项目，执行文件读写、Shell、测试和 Git 命令。下面的 `devbox` 是中心机的 SSH 别名，请换成自己的别名或 `user@host`。
+
+## 1. 两端安装 Lite
+
+支持 Linux x64 和 ARM64（glibc）。工作机需要可执行的用户目录和 SSH 客户端。无需安装 Bun、Node.js 或厂商 CLI。
+
+```sh
+curl -fsSL https://github.com/wadaxiyang/cli-remote/releases/latest/download/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+cli-remote --version
+```
+
+将 PATH 设置写入自己的 Shell 启动文件，确保非交互 SSH 和 Paseo 也能找到程序。[离线部署](https://github.com/wadaxiyang/cli-remote/blob/master/docs/distribution.md#部署)
+
+## 2. 中心机只需配置一次
+
+先安装并登录需要的后端。只使用其中一家时，仅运行对应的登录命令。
+
+| 后端 | 登录命令 | cli-remote 名称 |
+| --- | --- | --- |
+| Claude Code | `claude auth login` | `cc` |
+| OpenAI Codex | `codex login` | `codex` |
+| Grok Build | `grok login` | `grok` |
+| DeepSeek Harness | `dsh web` | `dsh` |
+
+```sh
+cli-remote init center
+cli-remote daemon status
+cli-remote cli list
+```
+
+现有 CLI 可直接使用。希望单独管理某家的版本时，参见[托管安装](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#cli)。
+
+## 3. 在每台工作机上绑定
+
+推荐把账号、端口和跳板机写入工作机的 `~/.ssh/config`。下面的示例使用端口 2222。
+
+```sshconfig
+Host devbox
+    HostName dev.example.com
+    User alice
+    Port 2222
+```
+
+验证无需输入密码即可连接，再注册工作机。
+
+```sh
+ssh -o BatchMode=yes devbox true
+cli-remote init worker --host devbox
+cli-remote status
+```
+
+暂时不用 Codex 时，在 `init worker` 命令末尾加 `--lazy`，首次启动 Codex 时再安装执行包。工作机无法访问公网时，可在绑定前执行 `export CLI_REMOTE_DOWNLOAD=ssh`。
+
+## 4. 在工作机项目目录验证
+
+选择已经登录的一家检查。下面以 Claude Code 为例。
+
+```sh
+cli-remote cc doctor
+cli-remote usage cc
+```
+
+在 ACP 客户端中将命令设为 `cli-remote`，参数填 `cc`，工作目录指向项目根目录。通用项目规则写入 `AGENTS.md`，Claude 特有规则写入 `CLAUDE.md`。[其他后端与权限](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#acp)
+
+## 5. 使用 Paseo，可选
+
+在运行 Paseo Daemon 的工作机上执行。Paseo 自身需要的运行环境单独安装。
+
+```sh
+paseo daemon config set pluginsEnabled true
+paseo plugin install github:wadaxiyang/cli-remote:paseo-plugin
+paseo plugin ls cli-remote
+```
+
+在 Paseo 客户端连接工作机，打开项目，选择带 **(Remote)** 标识的后端。默认权限在 **Settings → Plugins → cli-remote** 修改。以后单独运行 `paseo plugin update cli-remote` 更新插件。
+
+[命令速查](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) · [连接、模型列表与沙箱排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)

@@ -1,0 +1,93 @@
+[Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH) / **English** · [Command reference](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN)
+
+Start in the affected project directory on the worker. For vendor checks on the center, use the same account that runs `cli-remoted`.
+
+## Cannot reach the center
+
+On the worker, replace `devbox` with your center’s SSH alias.
+
+```sh
+cli-remote status
+ssh -o BatchMode=yes devbox true
+cli-remote doctor --host devbox
+```
+
+If SSH fails, check the worker's SSH user, port, keys and jump host. If SSH succeeds, run `cli-remote daemon status` on the center. For a new center, run `cli-remote init center` first.
+
+## Paseo cannot load remote models
+
+Run the checks as the **Paseo Daemon** user on the worker, from the affected project. This example uses Grok.
+
+```sh
+cli-remote --version
+cli-remote grok doctor
+cli-remote usage grok --refresh
+paseo plugin ls cli-remote
+```
+
+- If an older launcher rejects `--mode`, update both machines as described below and run `paseo plugin update cli-remote` on the worker. Plugin v1.1.9 fixes model discovery with older launchers.
+- If versions match and the backend passes diagnostics, check the plugin’s CLI path, center alias and user. Retry in the model picker. A successful quota query only verifies the account endpoint.
+- A blank terminal after running `cli-remote grok` may mean it is waiting for ACP requests. Append `doctor` for a connectivity test.
+
+## Versions differ after an update
+
+**Update the center and check its running daemon first.**
+
+```sh
+cli-remote update
+cli-remote daemon status
+```
+
+If `cli-remote --version` is newer than the daemon, look for active or detached instances. Close them normally so the daemon can switch when idle. Use `cli-remote daemon kill <id>` only if you can interrupt the instance. Take the ID from `daemon status`.
+
+**Then sync and verify the worker.**
+
+```sh
+cli-remote update
+cli-remote status
+cli-remote doctor
+```
+
+For a worker without GitHub or npm access, run `CLI_REMOTE_DOWNLOAD=ssh cli-remote update`. If the center will also be offline, run both [prefetch commands](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#update) on the center in advance, selecting the worker’s architecture.
+
+## Installed version exceeds tested
+
+Compare the installed version with the signed recommendation on the center. Refreshing recommendations leaves installed CLIs unchanged.
+
+```sh
+cli-remote cli list
+cli-remote cli check cc
+cli-remote doctor --json
+```
+
+| Field | Meaning |
+| --- | --- |
+| `installed` | Version resolved by the daemon |
+| `tested` | Test baseline built into this Lite release |
+| `recommended` | Last verified recommendation, falling back to the bundled baseline |
+| `status` | Current assessment. A match with a signed recommendation can be `verified`. |
+
+For example, v0.1.12 has a built-in Claude `tested` value of `2.1.346`. After a refresh, both `installed` and `recommended` can be `2.1.347`. No downgrade is needed. Unified Grok reports both internal and public versions. Updates compare the public version.
+
+## Codex version or sandbox errors
+
+1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must match. Use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
+2. Run `cli-remote codex --daemon doctor` on the worker. If it reports `worker runtime: missing`, start a Codex session to install the execution package, then repeat the check.
+3. If the sandbox is blocked, check whether the OS permits bubblewrap and user namespaces for this account. Use `cli-remote doctor --backend codex --full-access` to **check availability only**. It leaves session permissions unchanged.
+4. Choose full access in a new session only if you trust the project and commands. It disables sandboxing and command approvals. [Permission modes](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#mode)
+
+## Missing session history
+
+```sh
+cli-remote sessions
+cli-remote sessions --all
+cli-remote connections
+```
+
+Check the worker user, machine ID, center alias and real project path. Changing the alias or path can change the scope. `--all` covers other indexed projects on this worker for the same center. Use **Import session** in Paseo to resume history within this scope. Live connections are tracked separately.
+
+## Disk space and logs
+
+Preview with `cli-remote cleanup`, then use `cli-remote cleanup --apply` after reviewing the list. Prefetch any older Codex archives needed offline to mark them for retention. Use `cli-remote logs --lines 100` to inspect recent local events.
+
+When [reporting an issue](https://github.com/wadaxiyang/cli-remote/issues), include versions on both machines, the backend and a redacted diagnostic summary. Remove tokens, SSH addresses, private paths and conversation content before sharing.
