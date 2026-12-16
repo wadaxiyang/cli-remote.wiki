@@ -72,7 +72,7 @@ cli-remote doctor --json
 | `installed` | 守护进程实际找到的版本 |
 | `tested` | 当前 Lite 编译时内嵌的测试基线 |
 | `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
-| `status` | 当前判断。匹配已验证推荐时可以是 `verified` |
+| `status` | Claude Code 仅在匹配本体实测版本时为 `verified`，其他后端也接受已验证推荐 |
 
 v0.2.0 的 Claude Code 验证版本为 `2.1.348`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
 

@@ -72,7 +72,7 @@ cli-remote doctor --json
 | `installed` | Version resolved by the daemon |
 | `tested` | Test baseline built into this Lite release |
 | `recommended` | Last verified recommendation, falling back to the bundled baseline |
-| `status` | Current assessment. A match with a signed recommendation can be `verified`. |
+| `status` | Claude Code requires the tested version for `verified`. Other backends also accept a signed recommendation. |
 
 v0.2.0 records Claude Code `2.1.348` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
 
