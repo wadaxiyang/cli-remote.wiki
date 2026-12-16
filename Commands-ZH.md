@@ -8,6 +8,7 @@
 <summary>查看完整命令语法（来自 cli-remote --help）</summary>
 
 ```text
+cli-remote  (interactive home)
 cli-remote init  (interactive terminal)
 cli-remote init center
 cli-remote init worker --host <host> [--lazy]
@@ -48,7 +49,8 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | 两端 | `cli-remote --help` | 显示帮助，简写 `-h`。 |
 | 两端 | `cli-remote --version` | 查看本体版本，简写 `-v`。 |
-| 两端 | `cli-remote init` | 终端向导，预览中心机和 CLI 版本，确认后绑定，可打印 Zed 配置。 |
+| 两端 | `cli-remote` | 终端管理首页。按角色提供连接、诊断、更新、工作机 Paseo 插件或中心机厂商 CLI 管理。 |
+| 两端 | `cli-remote init` | 终端向导，预览中心机和 CLI 版本，确认后绑定。 |
 | 中心机 | `cli-remote init center` | 设置中心机并启动用户级守护进程。 |
 | 工作机 | `cli-remote init worker --host devbox [--lazy]` | 绑定或更换中心机。`--lazy` 延迟安装 Codex 执行包。 |
 | 两端 | `cli-remote status [--json]` | 查看角色和版本。工作机显示绑定，中心机显示工作机名册。 |

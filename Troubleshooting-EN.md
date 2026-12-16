@@ -2,6 +2,8 @@
 
 Start in the affected project directory on the worker. For vendor checks on the center, use the same account that runs `cli-remoted`.
 
+If `cli-remote` only prints help, use an interactive terminal with no redirection of stdin, stdout or stderr and check that `TERM` is not `dumb`. You can always use the diagnostic commands below directly.
+
 ## Cannot reach the center
 
 On the worker, replace `devbox` with your center’s SSH alias.

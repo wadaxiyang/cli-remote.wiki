@@ -16,6 +16,8 @@ Persist the PATH setting in your shell configuration. Check that non-interactive
 
 For guided setup, run `cli-remote init` in a terminal on each machine (Chinese prompts). Choose 1 on the center, then 2 on the worker. Check the SSH alias, center ID and versions before confirming. The wizard installs Codex on demand. The scripted commands below install the worker package immediately by default.
 
+Run `cli-remote` in a terminal for the management menu (Chinese). Use ↑ ↓ and Enter to select an action, Esc to go back and q to quit. Once bound, choose **Paseo 插件** on the worker to check or install the plugin.
+
 ## 2. Set up the center once
 
 Install and sign in to the backends you plan to use. Run only the login commands you need.

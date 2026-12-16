@@ -8,6 +8,7 @@ For **cli-remote v0.2.0**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks op
 <summary>Show exact command syntax from cli-remote --help</summary>
 
 ```text
+cli-remote  (interactive home)
 cli-remote init  (interactive terminal)
 cli-remote init center
 cli-remote init worker --host <host> [--lazy]
@@ -48,7 +49,8 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | Either | `cli-remote --help` | Print help. Short form `-h`. |
 | Either | `cli-remote --version` | Print the cli-remote version. Short form `-v`. |
-| Either | `cli-remote init` | Guided setup in a terminal (Chinese prompts). Preview the center and CLI versions, confirm the binding and optionally print a Zed snippet. |
+| Either | `cli-remote` | Open the terminal menu (Chinese) for diagnostics, updates, worker Paseo plugins or center CLI management. |
+| Either | `cli-remote init` | Guided setup in a terminal (Chinese prompts). Preview the center and CLI versions before confirming the binding. |
 | Center | `cli-remote init center` | Configure the center and start its user daemon. |
 | Worker | `cli-remote init worker --host devbox [--lazy]` | Bind or switch centers. `--lazy` defers installing the Codex execution package. |
 | Either | `cli-remote status [--json]` | Show role and version, plus the binding on a worker or the registry on the center. |
