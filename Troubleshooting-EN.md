@@ -74,12 +74,14 @@ cli-remote doctor --json
 | `recommended` | Last verified recommendation, falling back to the bundled baseline |
 | `status` | Current assessment. A match with a signed recommendation can be `verified`. |
 
-The built-in Claude baseline in v0.1.13 is `2.1.347`. The older v0.1.12 has a built-in Claude `tested` value of `2.1.346`. After a refresh, both `installed` and `recommended` can be `2.1.347`. No downgrade is needed. Unified Grok reports both internal and public versions. Updates compare the public version.
+v0.2.0 records Claude Code `2.1.348` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
+
+Run `cli-remote connections` on the worker to check approvals, last contact, disconnect reasons, pending input and the replay buffer. Remaining retention time is an estimate. Run `cli-remote daemon status` on the center to see instances and queries holding a reload. Codex uses the daemon by default. Test SSH forwarding with `cli-remote codex --direct doctor`.
 
 ## Codex version or sandbox errors
 
 1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must match. Use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
-2. Run `cli-remote codex --daemon doctor` on the worker. If it reports `worker runtime: missing`, start a Codex session to install the execution package, then repeat the check.
+2. Run `cli-remote codex doctor` on the worker. If it reports `worker runtime: missing`, start a Codex session to install the execution package, then repeat the check.
 3. If the sandbox is blocked, check whether the OS permits bubblewrap and user namespaces for this account. Use `cli-remote doctor --backend codex --full-access` to **check availability only**. It leaves session permissions unchanged.
 4. Choose full access in a new session only if you trust the project and commands. It disables sandboxing and command approvals. [Permission modes](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#mode)
 
@@ -91,7 +93,7 @@ cli-remote sessions --all
 cli-remote connections
 ```
 
-Check the worker user, machine ID, center alias and real project path. Changing the alias or path can change the scope. `--all` covers other indexed projects on this worker for the same center. Use **Import session** in Paseo to resume history within this scope. Live connections are tracked separately.
+Check the center ID, worker ID and real project path. If the SSH alias now points to another center, verify it before rebinding. Legacy history without a verified center ID stays in its original directory and is not merged automatically. `--all` covers other indexed projects on this worker for the same center. Use **Import session** in Paseo to resume history within this scope. Live connections are tracked separately.
 
 ## Disk space and logs
 

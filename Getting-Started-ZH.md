@@ -14,6 +14,8 @@ cli-remote --version
 
 将 PATH 设置写入自己的 Shell 启动文件，确保非交互 SSH 和 Paseo 也能找到程序。[离线部署](https://github.com/wadaxiyang/cli-remote/blob/master/docs/distribution.md#部署)
 
+也可在两端运行 `cli-remote init` 使用向导。先选 1 配置中心机，再在工作机选 2，输入 SSH 别名，核对中心机 ID 和版本。确认后绑定，默认按需安装 Codex。下面是等价的脚本入口，脚本默认立即安装执行包。
+
 ## 2. 中心机只需配置一次
 
 先安装并登录需要的后端。只使用其中一家时，仅运行对应的登录命令。

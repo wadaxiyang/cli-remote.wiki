@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.1.14**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.2.0**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -8,6 +8,7 @@ For **cli-remote v0.1.14**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks o
 <summary>Show exact command syntax from cli-remote --help</summary>
 
 ```text
+cli-remote init  (interactive terminal)
 cli-remote init center
 cli-remote init worker --host <host> [--lazy]
 cli-remote status [--json [--host <host>]]
@@ -28,11 +29,11 @@ cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
-cli-remote codex [--host <host>] [--daemon] [--mode <mode> | --full-access] [doctor]
+cli-remote codex [--host <host>] [--daemon | --direct] [--mode <mode> | --full-access] [doctor]
 cli-remote cc [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote cc [--host <host>] --cli <claude arguments...>
 cli-remote update [--from <directory|https-url> | --rollback]
-cli-remote update --host <host>
+cli-remote update --host <host>  (worker only, does not change the binding)
 cli-remote prefetch <release|codex> <linux-x64|linux-arm64>
 cli-remote daemon <install|uninstall|status|kill <id>|stop>
 ```
@@ -47,6 +48,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | Either | `cli-remote --help` | Print help. Short form `-h`. |
 | Either | `cli-remote --version` | Print the cli-remote version. Short form `-v`. |
+| Either | `cli-remote init` | Guided setup in a terminal (Chinese prompts). Preview the center and CLI versions, confirm the binding and optionally print a Zed snippet. |
 | Center | `cli-remote init center` | Configure the center and start its user daemon. |
 | Worker | `cli-remote init worker --host devbox [--lazy]` | Bind or switch centers. `--lazy` defers installing the Codex execution package. |
 | Either | `cli-remote status [--json]` | Show role and version, plus the binding on a worker or the registry on the center. |
@@ -62,8 +64,8 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | Run on | Command | Purpose |
 | --- | --- | --- |
 | Worker | `cli-remote cc` | Claude Code. Alias `claude`. Uses the daemon by default. |
-| Worker | `cli-remote codex --daemon` | Codex with daemon reconnect support. |
-| Worker | `cli-remote codex` | Defaults to SSH reverse forwarding, which the center must allow. |
+| Worker | `cli-remote codex` | Codex with daemon reconnect support by default. |
+| Worker | `cli-remote codex --direct` | Diagnose SSH reverse forwarding, which the center must allow. |
 | Worker | `cli-remote grok` | Grok Build. Requires the daemon. |
 | Worker | `cli-remote dsh` | DeepSeek Harness using the center account and daemon. |
 | Worker | `cli-remote cc --host devbox --cli auth status` | Run a Claude maintenance command on the center over SSH. Arguments after `--cli` go to Claude. |
@@ -98,7 +100,7 @@ The worker uses the Claude SDK to merge `.claude/settings.json` and `.claude/set
 
 The center combines concurrent requests for the same list and caches results for five minutes. Claude caches are separate for each worker, project and set of effective preferences. Grok shares a list across workers on the same center. After one retry, a temporary failure may return a result up to ten minutes old marked `STALE`. Check `observedAt` and `staleReason` in JSON. Authentication failures return an error.
 
-Paseo plugin v1.1.11 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
+Paseo plugin v1.1.12 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
 
 ## usage
 
@@ -203,7 +205,7 @@ Current, previous and running programs are kept. Legacy Codex archives without a
 | --- | --- | --- |
 | Worker | `CLI_REMOTE_HOST=devbox` | Temporarily select a center. |
 | Worker | `CLI_REMOTE_SSH="ssh -p 2222"` | Override the SSH command. Use `~/.ssh/config` for persistent settings. |
-| Worker | `CLI_REMOTE_DAEMON=on` | Require the daemon for Codex. Use `off` for direct Claude SSH diagnostics. Explicit `--daemon` takes precedence. |
+| Worker | `CLI_REMOTE_DAEMON=on` | Claude and Codex default to the daemon. Use `off` for direct SSH diagnostics. Explicit flags take precedence. Codex accepts either `--daemon` or `--direct`. |
 | Worker | `CLI_REMOTE_DOWNLOAD=ssh` | Skip public downloads on the worker and fetch assets from the center. |
 | Either | `CLI_REMOTE_PROGRESS=0` | Hide download progress. Set to `1` for line-by-line progress on stderr when redirected. |
 | Center | `CLI_REMOTE_RELEASE_SOURCE=<source>` | Set the default Lite release directory. `--from` takes precedence. |

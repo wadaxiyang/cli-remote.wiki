@@ -14,6 +14,8 @@ cli-remote --version
 
 Persist the PATH setting in your shell configuration. Check that non-interactive SSH and Paseo can also find the executable. [Offline installation (Chinese)](https://github.com/wadaxiyang/cli-remote/blob/master/docs/distribution.md#部署)
 
+For guided setup, run `cli-remote init` in a terminal on each machine (Chinese prompts). Choose 1 on the center, then 2 on the worker. Check the SSH alias, center ID and versions before confirming. The wizard installs Codex on demand. The scripted commands below install the worker package immediately by default.
+
 ## 2. Set up the center once
 
 Install and sign in to the backends you plan to use. Run only the login commands you need.

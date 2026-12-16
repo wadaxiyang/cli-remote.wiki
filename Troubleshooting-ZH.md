@@ -74,12 +74,14 @@ cli-remote doctor --json
 | `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
 | `status` | 当前判断。匹配已验证推荐时可以是 `verified` |
 
-v0.1.13 内嵌的 Claude 测试基线为 `2.1.347`。旧版 v0.1.12 的 Claude `tested` 固定为 `2.1.346`。刷新推荐后，`installed` 和 `recommended` 可以同时为 `2.1.347`。此时无需降级。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+v0.2.0 的 Claude Code 验证版本为 `2.1.348`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+
+在工作机运行 `cli-remote connections` 检查审批、最后通信、断线原因、未确认输入和回放缓存。剩余保留时间为估计值。中心机的 `cli-remote daemon status` 列出阻塞重载的实例和查询。Codex 默认使用守护模式，单独检查 SSH 转发可用 `cli-remote codex --direct doctor`。
 
 ## Codex 版本或沙箱报错
 
 1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配。需要升级时用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
-2. 在工作机执行 `cli-remote codex --daemon doctor`。若显示 `worker runtime: missing`，表示执行包尚未安装。首次启动 Codex 会安装它，之后再检查。
+2. 在工作机执行 `cli-remote codex doctor`。若显示 `worker runtime: missing`，表示执行包尚未安装。首次启动 Codex 会安装它，之后再检查。
 3. 若显示沙箱受限，查看系统是否允许当前用户使用 bubblewrap 和用户命名空间。可用 `cli-remote doctor --backend codex --full-access` **仅检查**完全访问是否可用。此操作不会更改会话权限。
 4. 只有确信项目和命令可信时，才在新会话中选择完全访问。该模式会关闭沙箱和命令审批。[权限模式](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#mode)
 
@@ -91,7 +93,7 @@ cli-remote sessions --all
 cli-remote connections
 ```
 
-检查工作机用户、机器 ID、中心机别名和项目真实路径。更换别名或项目路径可能改变查询范围。`--all` 只扩大到本工作机在该中心机下的其他已索引项目。Paseo 的 **导入会话** 使用这个范围内的历史。实时连接与历史会话分开记录。
+核对中心机 ID、工作机 ID 和项目真实路径。SSH 别名指向另一台机器时，确认目标后再显式重新绑定。无法核实中心机 ID 的旧历史保留在原目录，不会自动合并。`--all` 只扩大到本工作机在该中心机下的其他已索引项目。Paseo 的 **导入会话** 使用这个范围内的历史。实时连接与历史会话分开记录。
 
 ## 磁盘空间与日志
 

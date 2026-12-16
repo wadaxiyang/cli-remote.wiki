@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.1.14**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.2.0**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -8,6 +8,7 @@
 <summary>查看完整命令语法（来自 cli-remote --help）</summary>
 
 ```text
+cli-remote init  (interactive terminal)
 cli-remote init center
 cli-remote init worker --host <host> [--lazy]
 cli-remote status [--json [--host <host>]]
@@ -28,11 +29,11 @@ cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
-cli-remote codex [--host <host>] [--daemon] [--mode <mode> | --full-access] [doctor]
+cli-remote codex [--host <host>] [--daemon | --direct] [--mode <mode> | --full-access] [doctor]
 cli-remote cc [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote cc [--host <host>] --cli <claude arguments...>
 cli-remote update [--from <directory|https-url> | --rollback]
-cli-remote update --host <host>
+cli-remote update --host <host>  (worker only, does not change the binding)
 cli-remote prefetch <release|codex> <linux-x64|linux-arm64>
 cli-remote daemon <install|uninstall|status|kill <id>|stop>
 ```
@@ -47,6 +48,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | 两端 | `cli-remote --help` | 显示帮助，简写 `-h`。 |
 | 两端 | `cli-remote --version` | 查看本体版本，简写 `-v`。 |
+| 两端 | `cli-remote init` | 终端向导，预览中心机和 CLI 版本，确认后绑定，可打印 Zed 配置。 |
 | 中心机 | `cli-remote init center` | 设置中心机并启动用户级守护进程。 |
 | 工作机 | `cli-remote init worker --host devbox [--lazy]` | 绑定或更换中心机。`--lazy` 延迟安装 Codex 执行包。 |
 | 两端 | `cli-remote status [--json]` | 查看角色和版本。工作机显示绑定，中心机显示工作机名册。 |
@@ -62,8 +64,8 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | 位置 | 命令 | 说明 |
 | --- | --- | --- |
 | 工作机 | `cli-remote cc` | Claude Code，别名 `claude`，默认使用守护进程。 |
-| 工作机 | `cli-remote codex --daemon` | Codex 守护模式，支持断线重连。 |
-| 工作机 | `cli-remote codex` | 默认走 SSH 反向转发，需要中心机允许转发。 |
+| 工作机 | `cli-remote codex` | Codex 默认守护模式，支持断线重连。 |
+| 工作机 | `cli-remote codex --direct` | 排障用 SSH 反向转发，需要中心机允许转发。 |
 | 工作机 | `cli-remote grok` | Grok Build，要求守护进程。 |
 | 工作机 | `cli-remote dsh` | DeepSeek Harness，使用中心机账号和守护进程。 |
 | 工作机 | `cli-remote cc --host devbox --cli auth status` | 通过 SSH 直接运行中心机 Claude 的维护命令。`--cli` 后的参数交给 Claude。 |
@@ -98,7 +100,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 
 中心机合并同一范围内的并发请求，列表缓存 5 分钟。Claude 按工作机、项目和有效设置隔离，Grok 在同一中心机共享。临时故障会自动重试一次。如果仍失败，可能返回 10 分钟内的旧结果并标注 `STALE`。JSON 中查看 `observedAt` 和 `staleReason`。登录失效会直接报错。
 
-Paseo 插件 v1.1.11 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
+Paseo 插件 v1.1.12 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
 
 ## usage
 
@@ -203,7 +205,7 @@ Paseo 插件 v1.1.11 优先使用中心机列表。Codex 和 DSH 沿用各自的
 | --- | --- | --- |
 | 工作机 | `CLI_REMOTE_HOST=devbox` | 临时指定中心机。 |
 | 工作机 | `CLI_REMOTE_SSH="ssh -p 2222"` | 指定 SSH 命令。固定设置建议使用 `~/.ssh/config`。 |
-| 工作机 | `CLI_REMOTE_DAEMON=on` | 要求 Codex 使用守护模式。`off` 可用于 Claude 直连排障。显式 `--daemon` 优先。 |
+| 工作机 | `CLI_REMOTE_DAEMON=on` | Claude 和 Codex 默认使用守护模式，`off` 用于直连排障。显式参数优先，Codex 的 `--daemon` 和 `--direct` 互斥。 |
 | 工作机 | `CLI_REMOTE_DOWNLOAD=ssh` | 工作机跳过公网下载，从中心机取文件。 |
 | 两端 | `CLI_REMOTE_PROGRESS=0` | 关闭下载进度。设为 `1` 可在重定向时逐行输出到标准错误。 |
 | 中心机 | `CLI_REMOTE_RELEASE_SOURCE=<source>` | 为本体更新指定默认发行目录，`--from` 优先。 |
