@@ -17,6 +17,11 @@ cli-remote doctor [--host <host>] [--backend cc|codex|grok|dsh] [--codex-direct]
 cli-remote sessions [--host <host>] [--backend cc|codex|grok|dsh] [--all] [--json]
 cli-remote connections [--host <host>] [--json [--watch]]
 cli-remote logs [--lines <1..1000>] [--json]
+cli-remote runtime install cc [--system [--apparmor]]
+cli-remote runtime init cc [--system-version X.Y.Z] [--launcher /path] [--privacy selective|standard|strict] [--rebind]
+cli-remote runtime status cc [--json]
+cli-remote runtime check cc [--json] [--network [--ip-url https://host/path --expect-ip IP]]
+cli-remote runtime disable cc --yes
 cli-remote cli list [--json]
 cli-remote cli check [cc|codex|grok|dsh] [--json] [--from <directory>]
 cli-remote cli install <backend> [--yes] [--from <directory>]
@@ -156,6 +161,20 @@ Paseo 插件 v1.1.12 优先使用中心机列表。Codex 和 DSH 沿用各自的
 | 中心机 | `cli-remote prefetch codex linux-x64` | 预留离线 Codex 执行包。这两条预取命令均接受 `linux-x64`、`linux-arm64`。 |
 
 在运行 Paseo Daemon 的机器上使用 `paseo plugin update cli-remote`。
+
+## runtime
+
+中心机可选的 [Claude Linux 隔离](https://github.com/wadaxiyang/cli-remote/blob/master/docs/claude-linux.md)，默认关闭。操作前先排空会话，启用后需要守护进程和单独登录。
+
+| 命令 | 用途 |
+| --- | --- |
+| `cli-remote runtime install cc` | 从 Lite 提取启动器。仅在明确使用 `--system` 时通过 sudo 安装到系统，可附加 `--apparmor` 加载固定路径授权。 |
+| `cli-remote runtime init cc` | 初始化托管版。系统安装需加 `--system-version X.Y.Z`。可用 `--launcher /path` 指定已安装程序。确认原环境已完整恢复后才用 `--rebind` 更新目录绑定。 |
+| `cli-remote runtime status cc` | 查看隔离、隐私策略和设置审计。支持 `--json`。 |
+| `cli-remote runtime check cc` | 验证命名空间和服务版本。支持 `--json`。可加 `--network` 和可选的一对 `--ip-url`、`--expect-ip`。回显站不能证明按域名分流的 Claude 出口。 |
+| `cli-remote runtime disable cc --yes` | 恢复默认登录，保留独立数据。 |
+
+`init` 可加 `--privacy`。新环境默认 `selective` 关闭使用统计和功能开关拉取，错误报告保留默认设置。`standard` 沿用官方遥测默认值。`strict` 关闭非必要流量。已有环境默认保留原策略。
 
 ## cli
 

@@ -4,6 +4,10 @@ Start in the affected project directory on the worker. For vendor checks on the 
 
 If `cli-remote` only prints help, use an interactive terminal with no redirection of stdin, stdout or stderr and check that `TERM` is not `dumb`. You can always use the diagnostic commands below directly.
 
+## Claude isolation check failed
+
+Run `cli-remote runtime status cc` and `cli-remote runtime check cc` on the center. Check the settings audit, directory identity, namespaces and daemon version. Direct SSH diagnostics are unavailable in isolation. Check the launcher path and AppArmor grant. Keep the marker and the separate login in place. See [isolation and recovery](https://github.com/wadaxiyang/cli-remote/blob/master/docs/claude-linux.md).
+
 ## Cannot reach the center
 
 On the worker, replace `devbox` with your center’s SSH alias.

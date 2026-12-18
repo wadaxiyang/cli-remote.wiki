@@ -37,6 +37,8 @@ cli-remote cli list
 
 现有 CLI 可直接使用。希望单独管理某家的版本时，参见[托管安装](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#cli)。
 
+如需 [Claude Linux 隔离](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#runtime)，在中心机初始化后配置。隔离登录独立，绑定工作机后用 `cli-remote cc --cli auth login` 授权。
+
 ## 3. 在每台工作机上绑定
 
 推荐把账号、端口和跳板机写入工作机的 `~/.ssh/config`。下面的示例使用端口 2222。

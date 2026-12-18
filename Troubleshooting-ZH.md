@@ -4,6 +4,10 @@
 
 如果 `cli-remote` 只显示帮助，请在交互终端中运行，确认没有重定向标准输入、输出或错误，且 `TERM` 不是 `dumb`。仍可直接运行以下诊断命令。
 
+## Claude 隔离检查失败
+
+在中心机执行 `cli-remote runtime status cc` 和 `cli-remote runtime check cc`，检查设置审计、目录身份、命名空间和守护进程版本。隔离启用后无法直连排障。优先检查固定启动器路径和 AppArmor 授权。不要删除标记或改用默认登录。参见[隔离与恢复](https://github.com/wadaxiyang/cli-remote/blob/master/docs/claude-linux.md)。
+
 ## 无法连接中心机
 
 在工作机把 `devbox` 换成实际绑定的 SSH 别名。

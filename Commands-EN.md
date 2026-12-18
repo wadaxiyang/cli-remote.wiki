@@ -17,6 +17,11 @@ cli-remote doctor [--host <host>] [--backend cc|codex|grok|dsh] [--codex-direct]
 cli-remote sessions [--host <host>] [--backend cc|codex|grok|dsh] [--all] [--json]
 cli-remote connections [--host <host>] [--json [--watch]]
 cli-remote logs [--lines <1..1000>] [--json]
+cli-remote runtime install cc [--system [--apparmor]]
+cli-remote runtime init cc [--system-version X.Y.Z] [--launcher /path] [--privacy selective|standard|strict] [--rebind]
+cli-remote runtime status cc [--json]
+cli-remote runtime check cc [--json] [--network [--ip-url https://host/path --expect-ip IP]]
+cli-remote runtime disable cc --yes
 cli-remote cli list [--json]
 cli-remote cli check [cc|codex|grok|dsh] [--json] [--from <directory>]
 cli-remote cli install <backend> [--yes] [--from <directory>]
@@ -156,6 +161,20 @@ Use **Import session** in Paseo to resume a conversation. Session IDs, worker ID
 | Center | `cli-remote prefetch codex linux-x64` | Reserve an offline Codex execution package. Both prefetch commands accept `linux-x64` and `linux-arm64`. |
 
 Use `paseo plugin update cli-remote` on the machine running Paseo Daemon.
+
+## runtime
+
+Optional [Claude Linux isolation](https://github.com/wadaxiyang/cli-remote/blob/master/docs/claude-linux.md) runs on the center. It is off by default. Drain sessions before changes. Isolation requires the daemon and a separate login.
+
+| Command | Purpose |
+| --- | --- |
+| `cli-remote runtime install cc` | Extract the bundled launcher. Only `--system` invokes sudo. Add `--apparmor` to load the fixed-path profile. |
+| `cli-remote runtime init cc` | Initialize managed Claude. Pin a system installation with `--system-version X.Y.Z`. Use `--launcher /path` for a preinstalled launcher. Use `--rebind` only after verifying a complete restore of the original environment. |
+| `cli-remote runtime status cc` | Inspect configuration and audit findings. Supports `--json`. |
+| `cli-remote runtime check cc` | Verify namespaces and the daemon's CLI version. Supports `--json`. Add `--network` and optionally both `--ip-url` and `--expect-ip`. An echo service cannot confirm Claude's route under domain-based routing. |
+| `cli-remote runtime disable cc --yes` | Restore the default login and retain private data. |
+
+Use `--privacy` with `init`. New environments default to `selective`, which disables usage statistics and feature-flag fetching but leaves error reporting at its default. Choose `standard` for official telemetry defaults or `strict` to disable nonessential traffic. Existing environments keep their policy by default.
 
 ## cli
 

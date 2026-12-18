@@ -37,6 +37,8 @@ cli-remote cli list
 
 Existing installations work directly. See [managed CLIs](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#cli) to manage one backend independently.
 
+For [Claude Linux isolation](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#runtime), configure the runtime after center setup. After binding the worker, authorize the separate login with `cli-remote cc --cli auth login`.
+
 ## 3. Bind each worker
 
 Set the login, port and jump host in the worker's `~/.ssh/config`. This example uses port 2222.
