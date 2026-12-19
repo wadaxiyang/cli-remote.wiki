@@ -10,6 +10,12 @@ Sign in to the vendor CLIs on the **center**. Open projects on the **worker**. W
 | [命令速查 · 参数与运行位置](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) | [Commands, flags and where to run them](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) |
 | [常见问题 · 诊断和恢复](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH) | [Troubleshooting and recovery](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN) |
 
+### 升级 · Upgrading
+
+从 v0.2.5 升级时，先更新中心机 Lite，并将中心机 Codex CLI 对齐到 `0.178.0`，再同步工作机。Paseo 插件单独更新。
+
+When upgrading from v0.2.5, update Lite on the center and align its Codex CLI to `0.178.0` before syncing workers. Update the Paseo plugin separately.
+
 ### 常用操作 · Frequent tasks
 
 | 操作 / Task | 命令 / Command | 位置 / Run on |
@@ -25,4 +31,4 @@ Sign in to the vendor CLIs on the **center**. Open projects on the **worker**. W
 | 检查厂商版本 / Check vendor releases | `cli-remote cli check` | 中心机 / Center |
 | 预览磁盘清理 / Preview cleanup | `cli-remote cleanup` | 两端 / Either |
 
-**CLI v0.2.0 · Paseo plugin v1.1.12**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)
+**[CLI v0.2.6](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md) · [Paseo plugin v1.2.2](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.2/paseo-plugin)**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)

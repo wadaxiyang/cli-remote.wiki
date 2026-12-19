@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.2.0**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.2.6**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -88,7 +88,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | 工作机 | `cli-remote cc --mode auto` | 可选 `default`、`acceptEdits`、`plan`、`auto`、`bypassPermissions`，受账号策略限制。 |
 | 工作机 | `cli-remote codex --daemon --mode agent` | 可选 `read-only`、`workspace-write`、`agent`（自动审查）、`full-access`。 |
 | 工作机 | `cli-remote grok --mode manual` | 新会话默认 `auto`，另有 `manual`、`accept-edits`、`full-access`。 |
-| 工作机 | `cli-remote dsh --mode auto` | 同 Grok。DSH 0.3.0-rc.2 使用实验性官方审查。 |
+| 工作机 | `cli-remote dsh --mode auto` | 同 Grok。DSH 0.3.0-rc.4 和 rc.2 使用实验性官方审查。 |
 
 > **仅限可信项目。** Codex 的 `--full-access` 等同于 `--mode full-access`，会关闭沙箱和命令审批。Grok 和 DSH 的 `full-access` 也会免除工作机工具审批。恢复这两家的历史会话时优先沿用保存的权限，无记录时用 `auto`。官方 Auto 审查可能消耗额外额度。
 
@@ -107,7 +107,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 
 中心机合并同一范围内的并发请求，列表缓存 5 分钟。Claude 按工作机、项目和有效设置隔离，Grok 在同一中心机共享。临时故障会自动重试一次。如果仍失败，可能返回 10 分钟内的旧结果并标注 `STALE`。JSON 中查看 `observedAt` 和 `staleReason`。登录失效会直接报错。
 
-Paseo 插件 v1.1.12 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
+Paseo 插件 v1.2.2 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
 
 ## usage
 
@@ -161,6 +161,8 @@ Paseo 插件 v1.1.12 优先使用中心机列表。Codex 和 DSH 沿用各自的
 | 中心机 | `cli-remote prefetch codex linux-x64` | 预留离线 Codex 执行包。这两条预取命令均接受 `linux-x64`、`linux-arm64`。 |
 
 在运行 Paseo Daemon 的机器上使用 `paseo plugin update cli-remote`。
+
+[v0.2.6 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
 
 ## runtime
 

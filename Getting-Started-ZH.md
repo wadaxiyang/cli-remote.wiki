@@ -22,6 +22,8 @@ cli-remote --version
 
 先安装并登录需要的后端。只使用其中一家时，仅运行对应的登录命令。
 
+[CLI v0.2.6](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md) 要求中心机和工作机使用 Codex `0.178.0`。工作机执行包由 Lite 同步。其他后端的验证版本为 Claude Code `2.1.353`、Grok 公开托管版 `1.0.116` 和 DSH `0.3.0-rc.4`。
+
 | 后端 | 登录命令 | cli-remote 名称 |
 | --- | --- | --- |
 | Claude Code | `claude auth login` | `cc` |
@@ -74,6 +76,8 @@ cli-remote usage cc
 ## 5. 使用 Paseo，可选
 
 在运行 Paseo Daemon 的工作机上执行。Paseo 自身需要的运行环境单独安装。
+
+[插件 v1.2.2](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.2/paseo-plugin) 使用 Paseo SDK 0.22.0，最低支持 Paseo 0.21.5。没有打开项目时可浏览模型，启动会话需要工作机上的绝对项目路径。
 
 ```sh
 paseo daemon config set pluginsEnabled true

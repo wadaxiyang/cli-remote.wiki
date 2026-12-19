@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.2.0**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.2.6**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -88,7 +88,7 @@ All four backends accept `--host <host>`, `--daemon` and `--mode <mode>`. Reserv
 | Worker | `cli-remote cc --mode auto` | Choices are `default`, `acceptEdits`, `plan`, `auto` and `bypassPermissions`, subject to account policy. |
 | Worker | `cli-remote codex --daemon --mode agent` | Choices are `read-only`, `workspace-write`, `agent` (auto review) and `full-access`. |
 | Worker | `cli-remote grok --mode manual` | New sessions default to `auto`. Other modes are `manual`, `accept-edits` and `full-access`. |
-| Worker | `cli-remote dsh --mode auto` | Same modes as Grok. DSH 0.3.0-rc.2 uses experimental upstream review. |
+| Worker | `cli-remote dsh --mode auto` | Same modes as Grok. DSH 0.3.0-rc.4 and rc.2 use experimental upstream review. |
 
 > **Trusted projects only.** Codex `--full-access` is shorthand for `--mode full-access` and disables sandboxing and command approvals. Grok and DSH `full-access` also bypass worker tool approval. Resuming Grok or DSH restores the saved mode, falling back to `auto`. Upstream Auto review can consume additional quota.
 
@@ -107,7 +107,7 @@ The worker uses the Claude SDK to merge `.claude/settings.json` and `.claude/set
 
 The center combines concurrent requests for the same list and caches results for five minutes. Claude caches are separate for each worker, project and set of effective preferences. Grok shares a list across workers on the same center. After one retry, a temporary failure may return a result up to ten minutes old marked `STALE`. Check `observedAt` and `staleReason` in JSON. Authentication failures return an error.
 
-Paseo plugin v1.1.12 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
+Paseo plugin v1.2.2 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
 
 ## usage
 
@@ -161,6 +161,8 @@ Use **Import session** in Paseo to resume a conversation. Session IDs, worker ID
 | Center | `cli-remote prefetch codex linux-x64` | Reserve an offline Codex execution package. Both prefetch commands accept `linux-x64` and `linux-arm64`. |
 
 Use `paseo plugin update cli-remote` on the machine running Paseo Daemon.
+
+Follow the [v0.2.6 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
 
 ## runtime
 

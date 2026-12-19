@@ -22,6 +22,8 @@ Run `cli-remote` in a terminal for the management menu (Chinese). Use ↑ ↓ an
 
 Install and sign in to the backends you plan to use. Run only the login commands you need.
 
+[CLI v0.2.6](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md) requires Codex `0.178.0` on both machines. Lite syncs the worker execution package. The other tested versions are Claude Code `2.1.353`, the public managed Grok build `1.0.116` and DSH `0.3.0-rc.4`.
+
 | Backend | Sign in | cli-remote name |
 | --- | --- | --- |
 | Claude Code | `claude auth login` | `cc` |
@@ -74,6 +76,8 @@ In your ACP client, set the executable to `cli-remote`, pass `cc` as the argumen
 ## 5. Optional Paseo setup
 
 Run these commands on the worker hosting Paseo Daemon. Install Paseo's own runtime separately.
+
+[Plugin v1.2.2](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.2/paseo-plugin) uses Paseo SDK 0.22.0 and supports Paseo 0.21.5 or later. You can browse models without opening a project. Starting a session requires an absolute project path on the worker.
 
 ```sh
 paseo daemon config set pluginsEnabled true
