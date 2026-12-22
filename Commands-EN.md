@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.2.9**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.2.10**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -28,6 +28,7 @@ cli-remote cli install <backend> [--yes] [--from <directory>]
 cli-remote cli update <backend|--all> [--yes] [--from <directory>]
 cli-remote cli rollback <backend> [--yes]
 cli-remote cleanup [--apply] [--json]
+cli-remote web passwd  (interactive center terminal)
 cli-remote workers [--json | remove <id>]
 cli-remote unbind
 cli-remote models cc [--host <host>] [--global] [--json] [--refresh]
@@ -62,6 +63,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | Worker | `cli-remote status --json --host devbox` | Inspect a specific center without rebinding. |
 | Center | `cli-remote workers [--json]` | List worker IDs, last contact and connection counts. |
 | Center | `cli-remote workers remove <id>` | Remove a registry entry. SSH access remains and a reconnect can register it again. |
+| Center | `cli-remote web passwd` | Set or reset the Web account in an interactive terminal. Password input is hidden. Saving invalidates all existing sign-ins. |
 | Worker | `cli-remote unbind` | Clear the binding and attempt to unregister. Keep the local ID, history and cache. |
 
 ## ACP
@@ -164,7 +166,7 @@ Run `cli-remote connections --json --watch` on the worker to watch retries. The 
 
 Use `paseo plugin update cli-remote` on the machine running Paseo Daemon.
 
-Follow the [v0.2.9 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/releases/v0.2.9.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
+Follow the [v0.2.10 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
 
 Check Claude Code's source with `cli-remote cli list`. Run `cli-remote cli update cc` for managed installations. For a system installation, use the original channel to install 2.1.354. If Linux isolation is enabled for that system binary, run `cli-remote runtime init cc --system-version 2.1.354`, then `cli-remote runtime check cc` after the idle reload.
 

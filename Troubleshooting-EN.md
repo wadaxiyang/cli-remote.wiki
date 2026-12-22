@@ -88,7 +88,7 @@ cli-remote doctor --json
 | `recommended` | Last verified recommendation, falling back to the bundled baseline |
 | `status` | Claude Code requires the tested version for `verified`. Other backends also accept a signed recommendation. |
 
-v0.2.9 records Claude Code `2.1.354` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
+v0.2.10 records Claude Code `2.1.354` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
 
 Run `cli-remote connections` on the worker to check approvals, last contact, disconnect reasons, pending input and the replay buffer. Remaining retention time is an estimate. Run `cli-remote daemon status` on the center to see instances and queries holding a reload. Codex uses the daemon by default. Test SSH forwarding with `cli-remote codex --direct doctor`.
 
@@ -96,19 +96,23 @@ If Claude Linux isolation uses a system installation, verify that the native Cla
 
 ## Codex version or sandbox errors
 
-1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must both be `0.178.0` for Lite v0.2.9. For system installations use the original installer. For managed installations use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
+1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must both be `0.178.0` for Lite v0.2.10. For system installations use the original installer. For managed installations use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
 2. Run `cli-remote codex doctor` on the worker. If it reports `worker runtime: missing`, start a Codex session to install the execution package, then repeat the check.
 3. If the sandbox is blocked, check whether the OS permits bubblewrap and user namespaces for this account. Use `cli-remote doctor --backend codex --full-access` to **check availability only**. It leaves session permissions unchanged.
 4. Choose full access in a new session only if you trust the project and commands. It disables sandboxing and command approvals. [Permission modes](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#mode)
 
 ### Ubuntu 24.04 reports `RTM_NEWADDR`
 
-If `cli-remote codex doctor` reports `Operation not permitted` during loopback setup, check AppArmor logs on the **worker** at the time of failure. If user namespace restrictions caused the failure, ask an administrator to follow the [OpenAI instructions](https://learn.chatgpt.com/docs/sandboxing#prerequisites) to install the system `bubblewrap` package and load Ubuntu's `bwrap-userns-restrict` profile. This affects all programs using `/usr/bin/bwrap`. Keep the global restriction and current approval settings. Run these checks as the worker user and look for `worker sandbox: ok`. [Sandbox diagnostics](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/distribution.md#沙箱诊断)
+If `cli-remote codex doctor` reports `Operation not permitted` during loopback setup, check AppArmor logs on the **worker** at the time of failure. If user namespace restrictions caused the failure, ask an administrator to follow the [OpenAI instructions](https://learn.chatgpt.com/docs/sandboxing#prerequisites) to install the system `bubblewrap` package and load Ubuntu's `bwrap-userns-restrict` profile. This affects all programs using `/usr/bin/bwrap`. Keep the global restriction and current approval settings. Run these checks as the worker user and look for `worker sandbox: ok`. [Sandbox diagnostics](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/distribution.md#沙箱诊断)
 
 ```sh
 /usr/bin/bwrap --unshare-user --unshare-net --ro-bind / / /bin/true
 cli-remote codex doctor
 ```
+
+## Web sign-in issues
+
+Old access links have expired. Run `cli-remote web passwd` on the center as the user running Web, enter a username and the password twice, then refresh the page. Use the same command for recovery. If prompted again within 12 hours, allow cookies and local storage and keep the same hostname and forwarded port. Legacy guest mode only shows history. Sign in after setting the account to manage nightly tasks.
 
 ## Missing session history
 

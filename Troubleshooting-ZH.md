@@ -88,7 +88,7 @@ cli-remote doctor --json
 | `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
 | `status` | Claude Code 仅在匹配本体实测版本时为 `verified`，其他后端也接受已验证推荐 |
 
-v0.2.9 的 Claude Code 验证版本为 `2.1.354`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+v0.2.10 的 Claude Code 验证版本为 `2.1.354`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
 
 在工作机运行 `cli-remote connections` 检查审批、最后通信、断线原因、未确认输入和回放缓存。剩余保留时间为估计值。中心机的 `cli-remote daemon status` 列出阻塞重载的实例和查询。Codex 默认使用守护模式，单独检查 SSH 转发可用 `cli-remote codex --direct doctor`。
 
@@ -96,19 +96,23 @@ v0.2.9 的 Claude Code 验证版本为 `2.1.354`。每次升级从上一组实�
 
 ## Codex 版本或沙箱报错
 
-1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配，Lite v0.2.9 要求两端均为 `0.178.0`。系统安装请通过原渠道对齐。托管升级用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
+1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配，Lite v0.2.10 要求两端均为 `0.178.0`。系统安装请通过原渠道对齐。托管升级用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
 2. 在工作机执行 `cli-remote codex doctor`。若显示 `worker runtime: missing`，表示执行包尚未安装。首次启动 Codex 会安装它，之后再检查。
 3. 若显示沙箱受限，查看系统是否允许当前用户使用 bubblewrap 和用户命名空间。可用 `cli-remote doctor --backend codex --full-access` **仅检查**完全访问是否可用。此操作不会更改会话权限。
 4. 只有确信项目和命令可信时，才在新会话中选择完全访问。该模式会关闭沙箱和命令审批。[权限模式](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#mode)
 
 ### Ubuntu 24.04 报 `RTM_NEWADDR`
 
-若 `cli-remote codex doctor` 在配置回环网络时返回 `Operation not permitted`，请在**工作机**核对失败时刻的 AppArmor 日志。确认是用户命名空间限制时，请管理员按 [OpenAI 指南](https://learn.chatgpt.com/docs/sandboxing#prerequisites) 安装系统版 `bubblewrap` 并加载 Ubuntu 的 `bwrap-userns-restrict`。该规则适用于所有调用 `/usr/bin/bwrap` 的程序。保留全局限制和原有审批设置。随后以工作机用户运行以下检查，确认看到 `worker sandbox: ok`。[沙箱诊断](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/distribution.md#沙箱诊断)
+若 `cli-remote codex doctor` 在配置回环网络时返回 `Operation not permitted`，请在**工作机**核对失败时刻的 AppArmor 日志。确认是用户命名空间限制时，请管理员按 [OpenAI 指南](https://learn.chatgpt.com/docs/sandboxing#prerequisites) 安装系统版 `bubblewrap` 并加载 Ubuntu 的 `bwrap-userns-restrict`。该规则适用于所有调用 `/usr/bin/bwrap` 的程序。保留全局限制和原有审批设置。随后以工作机用户运行以下检查，确认看到 `worker sandbox: ok`。[沙箱诊断](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/distribution.md#沙箱诊断)
 
 ```sh
 /usr/bin/bwrap --unshare-user --unshare-net --ro-bind / / /bin/true
 cli-remote codex doctor
 ```
+
+## Web 无法登录
+
+旧密钥链接已失效。在中心机使用运行 Web 的系统账号执行 `cli-remote web passwd`，输入用户名和两遍密码，刷新登录页。忘记密码时也用这条命令。12 小时内反复提示登录时，检查浏览器是否允许 Cookie 和本地存储，并使用相同的主机名与转发端口。旧版免密模式只读展示历史，设置账号后登录即可管理夜间任务。
 
 ## 找不到历史会话
 

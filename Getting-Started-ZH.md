@@ -22,7 +22,7 @@ cli-remote --version
 
 先安装并登录需要的后端。只使用其中一家时，仅运行对应的登录命令。
 
-[CLI v0.2.9](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/releases/v0.2.9.md) 要求中心机和工作机使用 Codex `0.178.0`。工作机执行包由 Lite 同步。其他后端的验证版本为 Claude Code `2.1.354`、Grok 公开托管版 `1.0.116` 和 DSH `0.3.0-rc.4`。
+[CLI v0.2.10](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md) 要求中心机和工作机使用 Codex `0.178.0`。工作机执行包由 Lite 同步。其他后端的验证版本为 Claude Code `2.1.354`、Grok 公开托管版 `1.0.116` 和 DSH `0.3.0-rc.4`。
 
 | 后端 | 登录命令 | cli-remote 名称 |
 | --- | --- | --- |
@@ -42,6 +42,8 @@ cli-remote cli list
 如需 [Claude Linux 隔离](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#runtime)，在中心机初始化后配置。隔离登录独立，绑定工作机后用 `cli-remote cc --cli auth login` 授权。
 
 Claude Code 2.1.354 支持 Opus 5.6 和 Sonnet 5.6。升级 Lite 后仍需在中心机单独更新 Claude Code。登录后，在工作机项目目录运行 `cli-remote models cc --refresh`。具体可用模型取决于账号、组织策略与项目设置。
+
+可选的 [Web 插件](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/history-web/README.md)支持查看会话历史和配置 Claude 夜间任务。在中心机运行 `cli-remote web passwd` 设置账号和密码。自动调度默认关闭。
 
 ## 3. 在每台工作机上绑定
 

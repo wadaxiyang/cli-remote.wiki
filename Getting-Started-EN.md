@@ -22,7 +22,7 @@ Run `cli-remote` in a terminal for the management menu (Chinese). Use ↑ ↓ an
 
 Install and sign in to the backends you plan to use. Run only the login commands you need.
 
-[CLI v0.2.9](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/releases/v0.2.9.md) requires Codex `0.178.0` on both machines. Lite syncs the worker execution package. The other tested versions are Claude Code `2.1.354`, the public managed Grok build `1.0.116` and DSH `0.3.0-rc.4`.
+[CLI v0.2.10](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md) requires Codex `0.178.0` on both machines. Lite syncs the worker execution package. The other tested versions are Claude Code `2.1.354`, the public managed Grok build `1.0.116` and DSH `0.3.0-rc.4`.
 
 | Backend | Sign in | cli-remote name |
 | --- | --- | --- |
@@ -42,6 +42,8 @@ Existing installations work directly. See [managed CLIs](https://github.com/wada
 For [Claude Linux isolation](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#runtime), configure the runtime after center setup. After binding the worker, authorize the separate login with `cli-remote cc --cli auth login`.
 
 Claude Code 2.1.354 supports Opus 5.6 and Sonnet 5.6. Update Claude Code separately on the center after updating Lite. Once signed in, run `cli-remote models cc --refresh` from the worker project. Availability depends on the account, organization policy and project settings.
+
+The optional [Web plugin](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/history-web/README.md) shows session history and schedules Claude tasks on the center. Run `cli-remote web passwd` on the center to set the username and password. Scheduling is off by default.
 
 ## 3. Bind each worker
 
