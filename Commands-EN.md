@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.2.10**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.2.11**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -156,7 +156,7 @@ Run `cli-remote connections --json --watch` on the worker to watch retries. The 
 
 | Run on | Command | Purpose |
 | --- | --- | --- |
-| Center | `cli-remote update` | Update cli-remote itself. The daemon switches when idle. |
+| Center | `cli-remote update` | Update Lite, the default entry point, the daemon, the installed standard Web service and the active managed Claude isolation launcher. |
 | Worker | `cli-remote update` | Sync the center’s signed Lite release and required Codex execution environment. |
 | Worker | `cli-remote update --host devbox` | Temporarily sync a bound worker from this host without changing its binding. |
 | Center | `cli-remote update --from <source>` | Use a local release directory or an HTTPS release directory. |
@@ -164,9 +164,11 @@ Run `cli-remote connections --json --watch` on the worker to watch retries. The 
 | Center | `cli-remote prefetch release linux-arm64` | Cache Lite for this architecture after activating a signed release. |
 | Center | `cli-remote prefetch codex linux-x64` | Reserve an offline Codex execution package. Both prefetch commands accept `linux-x64` and `linux-arm64`. |
 
+Repeating the update repairs a stale or missing managed isolation launcher. Rollback restores the matching launcher. Replacement requires an idle daemon and, for the system path, sudo. Administrators maintain custom paths and AppArmor rules.
+
 Use `paseo plugin update cli-remote` on the machine running Paseo Daemon.
 
-Follow the [v0.2.10 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
+Follow the [v0.2.11 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.11/docs/releases/v0.2.11.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
 
 Check Claude Code's source with `cli-remote cli list`. Run `cli-remote cli update cc` for managed installations. For a system installation, use the original channel to install 2.1.354. If Linux isolation is enabled for that system binary, run `cli-remote runtime init cc --system-version 2.1.354`, then `cli-remote runtime check cc` after the idle reload.
 

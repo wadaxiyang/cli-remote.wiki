@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.2.10**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.2.11**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -156,7 +156,7 @@ Paseo 插件 v1.2.5 优先使用中心机列表。Codex 和 DSH 沿用各自的�
 
 | 位置 | 命令 | 说明 |
 | --- | --- | --- |
-| 中心机 | `cli-remote update` | 更新 cli-remote 本体。守护进程空闲时切换。 |
+| 中心机 | `cli-remote update` | 更新 Lite、默认入口、守护进程、已安装的标准 Web 服务和已启用的托管 Claude 隔离启动器。 |
 | 工作机 | `cli-remote update` | 同步中心机选定的签名版本和所需的 Codex 执行环境。 |
 | 工作机 | `cli-remote update --host devbox` | 已绑定工作机临时从指定中心机同步，不改默认绑定。 |
 | 中心机 | `cli-remote update --from <source>` | 从本地目录或 HTTPS 发行目录读取签名版本。 |
@@ -164,9 +164,11 @@ Paseo 插件 v1.2.5 优先使用中心机列表。Codex 和 DSH 沿用各自的�
 | 中心机 | `cli-remote prefetch release linux-arm64` | 预取指定架构的 Lite。需先激活签名版本。 |
 | 中心机 | `cli-remote prefetch codex linux-x64` | 预留离线 Codex 执行包。这两条预取命令均接受 `linux-x64`、`linux-arm64`。 |
 
+同版本更新也能修复过期或缺失的托管隔离启动器，回滚会切回对应版本。更换启动器需要守护进程空闲，系统路径需要 sudo。自定义路径和 AppArmor 规则由管理员维护。
+
 在运行 Paseo Daemon 的机器上使用 `paseo plugin update cli-remote`。
 
-[v0.2.10 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
+[v0.2.11 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.2.11/docs/releases/v0.2.11.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
 
 对齐 Claude Code 时先用 `cli-remote cli list` 确认来源。托管版用 `cli-remote cli update cc`。系统版通过原渠道安装 2.1.354。若系统版已启用 Linux 隔离，再执行 `cli-remote runtime init cc --system-version 2.1.354`，空闲重载后执行 `cli-remote runtime check cc`。
 

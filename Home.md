@@ -31,4 +31,4 @@ Update Lite and Claude Code `2.1.354` on the center, then sync the worker and up
 | 检查厂商版本 / Check vendor releases | `cli-remote cli check` | 中心机 / Center |
 | 预览磁盘清理 / Preview cleanup | `cli-remote cleanup` | 两端 / Either |
 
-**[CLI v0.2.10](https://github.com/wadaxiyang/cli-remote/blob/v0.2.10/docs/releases/v0.2.10.md) · [Paseo plugin v1.2.5](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.5/paseo-plugin)**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)
+**[CLI v0.2.11](https://github.com/wadaxiyang/cli-remote/blob/v0.2.11/docs/releases/v0.2.11.md) · [Paseo plugin v1.2.5](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.5/paseo-plugin)**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)
