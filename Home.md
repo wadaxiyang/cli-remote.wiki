@@ -12,9 +12,9 @@ Sign in to the vendor CLIs on the **center**. Open projects on the **worker**. W
 
 ### 升级 · Upgrading
 
-从 v0.2.5 升级时，先更新中心机 Lite，并将中心机 Codex CLI 对齐到 `0.178.0`，再同步工作机。Paseo 插件单独更新。
+先更新中心机 Lite 和 Claude Code `2.1.354`，再同步工作机和 Paseo 插件。用 `cli-remote models cc --refresh` 查看 Opus 5.6 与 Sonnet 5.6 是否可选。插件在聊天底部显示 Codex 上游重试和 SSH 重连进度。
 
-When upgrading from v0.2.5, update Lite on the center and align its Codex CLI to `0.178.0` before syncing workers. Update the Paseo plugin separately.
+Update Lite and Claude Code `2.1.354` on the center, then sync the worker and update the Paseo plugin. Run `cli-remote models cc --refresh` to check for Opus 5.6 and Sonnet 5.6. The chat footer shows Codex retries and SSH reconnects.
 
 ### 常用操作 · Frequent tasks
 
@@ -31,4 +31,4 @@ When upgrading from v0.2.5, update Lite on the center and align its Codex CLI to
 | 检查厂商版本 / Check vendor releases | `cli-remote cli check` | 中心机 / Center |
 | 预览磁盘清理 / Preview cleanup | `cli-remote cleanup` | 两端 / Either |
 
-**[CLI v0.2.6](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md) · [Paseo plugin v1.2.2](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.2/paseo-plugin)**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)
+**[CLI v0.2.9](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/releases/v0.2.9.md) · [Paseo plugin v1.2.5](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.5/paseo-plugin)**　·　[GitHub](https://github.com/wadaxiyang/cli-remote)　·　[Releases](https://github.com/wadaxiyang/cli-remote/releases/latest)　·　[Issues](https://github.com/wadaxiyang/cli-remote/issues)

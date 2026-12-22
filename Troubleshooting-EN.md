@@ -38,6 +38,14 @@ paseo plugin ls cli-remote
 - If models or usage show `STALE`, check the observation time. Verify the center’s network, daemon and Grok sign-in, then retry with `--refresh`.
 - For unexpected Claude defaults, compare `cli-remote models cc --refresh` with `cli-remote models cc --global --refresh` in the same worker project directory. If only the project differs, check `.claude/settings.json` and `.claude/settings.local.json`. If both fail, check SSH and run `cli-remote daemon status` on the center.
 
+## Opus 5.6 or Sonnet 5.6 is missing
+
+Run `cli-remote cli list` on the center and verify that Claude Code 2.1.354 is active. Updating the plugin alone leaves the vendor CLI unchanged. Compare `cli-remote models cc --global --refresh` and `cli-remote models cc --refresh` in the worker project. Check pinned model IDs and project allowlists if only the project list differs. Otherwise check the account and [organization policy](https://code.claude.com/docs/en/model-config). Discovery sends no chat prompts.
+
+## A retry notice stays visible
+
+“Codex upstream is busy” means the CLI has scheduled a retry. “SSH disconnected” means the transport was interrupted. The countdown estimates the next attempt. Avoid sending the same prompt again. Check `cli-remote connections` on the worker.
+
 ## Versions differ after an update
 
 **Update the center and check its running daemon first.**
@@ -80,22 +88,22 @@ cli-remote doctor --json
 | `recommended` | Last verified recommendation, falling back to the bundled baseline |
 | `status` | Claude Code requires the tested version for `verified`. Other backends also accept a signed recommendation. |
 
-v0.2.6 records Claude Code `2.1.353` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
+v0.2.9 records Claude Code `2.1.354` as its tested version. Each upgrade starts with the previous tested set. There is no minimum supported version. Unified Grok reports both internal and public versions. Updates compare the public version.
 
 Run `cli-remote connections` on the worker to check approvals, last contact, disconnect reasons, pending input and the replay buffer. Remaining retention time is an estimate. Run `cli-remote daemon status` on the center to see instances and queries holding a reload. Codex uses the daemon by default. Test SSH forwarding with `cli-remote codex --direct doctor`.
 
-If Claude Linux isolation uses a system installation, verify that the native Claude binary reports 2.1.353. Register it with `cli-remote runtime init cc --system-version 2.1.353`, then run `cli-remote runtime check cc`. Preserve the isolated directory and login.
+If Claude Linux isolation uses a system installation, verify that the native Claude binary reports 2.1.354. Register it with `cli-remote runtime init cc --system-version 2.1.354`, then run `cli-remote runtime check cc`. Preserve the isolated directory and login.
 
 ## Codex version or sandbox errors
 
-1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must both be `0.178.0` for Lite v0.2.6. For system installations use the original installer. For managed installations use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
+1. Sync cli-remote on both machines first. Run `cli-remote cli check codex` on the center. The center App Server and worker Exec Server must both be `0.178.0` for Lite v0.2.9. For system installations use the original installer. For managed installations use `cli-remote cli update codex` to upgrade. If alignment requires a downgrade, review the target and explicitly select `cli-remote cli install codex`.
 2. Run `cli-remote codex doctor` on the worker. If it reports `worker runtime: missing`, start a Codex session to install the execution package, then repeat the check.
 3. If the sandbox is blocked, check whether the OS permits bubblewrap and user namespaces for this account. Use `cli-remote doctor --backend codex --full-access` to **check availability only**. It leaves session permissions unchanged.
 4. Choose full access in a new session only if you trust the project and commands. It disables sandboxing and command approvals. [Permission modes](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN#mode)
 
 ### Ubuntu 24.04 reports `RTM_NEWADDR`
 
-If `cli-remote codex doctor` reports `Operation not permitted` during loopback setup, check AppArmor logs on the **worker** at the time of failure. If user namespace restrictions caused the failure, ask an administrator to follow the [OpenAI instructions](https://learn.chatgpt.com/docs/sandboxing#prerequisites) to install the system `bubblewrap` package and load Ubuntu's `bwrap-userns-restrict` profile. This affects all programs using `/usr/bin/bwrap`. Keep the global restriction and current approval settings. Run these checks as the worker user and look for `worker sandbox: ok`. [Sandbox diagnostics](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/distribution.md#沙箱诊断)
+If `cli-remote codex doctor` reports `Operation not permitted` during loopback setup, check AppArmor logs on the **worker** at the time of failure. If user namespace restrictions caused the failure, ask an administrator to follow the [OpenAI instructions](https://learn.chatgpt.com/docs/sandboxing#prerequisites) to install the system `bubblewrap` package and load Ubuntu's `bwrap-userns-restrict` profile. This affects all programs using `/usr/bin/bwrap`. Keep the global restriction and current approval settings. Run these checks as the worker user and look for `worker sandbox: ok`. [Sandbox diagnostics](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/distribution.md#沙箱诊断)
 
 ```sh
 /usr/bin/bwrap --unshare-user --unshare-net --ro-bind / / /bin/true

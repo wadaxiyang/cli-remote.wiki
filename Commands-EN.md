@@ -1,6 +1,6 @@
 [Home](https://github.com/wadaxiyang/cli-remote/wiki/Home) · [简体中文](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH) / **English** · [Quick start](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-EN) · [Troubleshooting](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-EN)
 
-For **cli-remote v0.2.6**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
+For **cli-remote v0.2.9**. Find a command with `Ctrl+F` or `⌘F`. `[]` marks optional arguments and `<>` marks values to replace. Omit the brackets when typing. `devbox` is the center’s SSH alias.
 
 [Binding and status](#init) · [Launch and permissions](#acp) · [Models and thinking levels](#models) · [Usage and sessions](#usage) · [Diagnostics](#doctor) · [Update Lite](#update) · [Managed CLIs](#cli) · [Service](#daemon) · [Cleanup](#cleanup) · [Environment](#environment)
 
@@ -107,7 +107,7 @@ The worker uses the Claude SDK to merge `.claude/settings.json` and `.claude/set
 
 The center combines concurrent requests for the same list and caches results for five minutes. Claude caches are separate for each worker, project and set of effective preferences. Grok shares a list across workers on the same center. After one retry, a temporary failure may return a result up to ten minutes old marked `STALE`. Check `observedAt` and `staleReason` in JSON. Authentication failures return an error.
 
-Paseo plugin v1.2.2 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
+Paseo plugin v1.2.5 prefers the center’s lists. Codex and DSH keep their existing model selection behavior.
 
 ## usage
 
@@ -132,6 +132,8 @@ Use Paseo’s built-in **Usage** view for quotas and balances. Grok usage querie
 | Worker | `cli-remote connections --json --watch` | Print an initial snapshot, then one JSON line per change. Stop with Ctrl+C. |
 
 Use **Import session** in Paseo to resume a conversation. Session IDs, worker IDs and daemon instance IDs are distinct.
+
+Run `cli-remote connections --json --watch` on the worker to watch retries. The daemon transport reports `nextAttemptAt` for a reconnect. Codex reports `upstreamRetry.retryAt` for an upstream retry. Both are Unix timestamps in milliseconds and may be absent. Paseo plugin v1.2.5 prioritizes SSH disconnection until replay completes.
 
 ## doctor
 
@@ -162,7 +164,9 @@ Use **Import session** in Paseo to resume a conversation. Session IDs, worker ID
 
 Use `paseo plugin update cli-remote` on the machine running Paseo Daemon.
 
-Follow the [v0.2.6 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/releases/v0.2.6.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
+Follow the [v0.2.9 upgrade steps](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/releases/v0.2.9.md). Check each backend's source with `cli-remote cli list` on the center. Run `cli-remote cli update codex` for managed Codex or install `0.178.0` through the original system installer. On each machine, compare `cli-remote --build-id` with `buildId` in `cli-remote status --json` to verify that the launcher matches the active build. Lite also updates an installed History Web on the center.
+
+Check Claude Code's source with `cli-remote cli list`. Run `cli-remote cli update cc` for managed installations. For a system installation, use the original channel to install 2.1.354. If Linux isolation is enabled for that system binary, run `cli-remote runtime init cc --system-version 2.1.354`, then `cli-remote runtime check cc` after the idle reload.
 
 ## runtime
 

@@ -38,6 +38,14 @@ paseo plugin ls cli-remote
 - 如果模型或额度标有 `STALE`，请查看查询时间。检查中心机的网络、守护进程和 Grok 登录状态，再用 `--refresh` 重试。
 - 如果 Claude 默认值与预期不同，在同一工作机项目目录比较 `cli-remote models cc --refresh` 和 `cli-remote models cc --global --refresh`。只有项目结果不同时，先检查 `.claude/settings.json` 和 `.claude/settings.local.json`。两条都失败时，检查 SSH 连接和中心机上的 `cli-remote daemon status`。
 
+## 看不到 Opus 5.6 或 Sonnet 5.6
+
+在中心机运行 `cli-remote cli list`，确认实际使用 Claude Code 2.1.354。仅更新插件不会更新厂商 CLI。在工作机比较 `cli-remote models cc --global --refresh` 与项目目录的 `cli-remote models cc --refresh`。全局可见而项目不可见时，检查项目固定的旧模型 ID 和允许列表。两边都不可见时，检查账号和[组织策略](https://code.claude.com/docs/en/model-config)。列表探测不会发送对话请求。
+
+## 重试提示一直显示
+
+「Codex 上游繁忙」表示官方 CLI 已安排重试。「SSH 已断开」表示传输中断。倒计时只表示下次尝试的时间，等待期间无需重复发送消息。工作机运行 `cli-remote connections` 可查看状态。
+
 ## 更新后两端版本不同
 
 **先在中心机更新本体并核对服务版本。**
@@ -80,22 +88,22 @@ cli-remote doctor --json
 | `recommended` | 最近验签的推荐版本，未刷新时使用本体基线 |
 | `status` | Claude Code 仅在匹配本体实测版本时为 `verified`，其他后端也接受已验证推荐 |
 
-v0.2.6 的 Claude Code 验证版本为 `2.1.353`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
+v0.2.9 的 Claude Code 验证版本为 `2.1.354`。每次升级从上一组实测版本开始，不维护最低兼容版本。Grok 统一版会同时显示内部版本和公开发行号，升级按公开发行号比较。
 
 在工作机运行 `cli-remote connections` 检查审批、最后通信、断线原因、未确认输入和回放缓存。剩余保留时间为估计值。中心机的 `cli-remote daemon status` 列出阻塞重载的实例和查询。Codex 默认使用守护模式，单独检查 SSH 转发可用 `cli-remote codex --direct doctor`。
 
-如果使用系统安装的 Claude Code 并启用了 Linux 隔离，确认原生程序为 2.1.353 后，运行 `cli-remote runtime init cc --system-version 2.1.353` 重新登记版本，再运行 `cli-remote runtime check cc`。保留原有隔离目录与登录状态。
+如果使用系统安装的 Claude Code 并启用了 Linux 隔离，确认原生程序为 2.1.354 后，运行 `cli-remote runtime init cc --system-version 2.1.354` 重新登记版本，再运行 `cli-remote runtime check cc`。保留原有隔离目录与登录状态。
 
 ## Codex 版本或沙箱报错
 
-1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配，Lite v0.2.6 要求两端均为 `0.178.0`。系统安装请通过原渠道对齐。托管升级用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
+1. 两端先同步 cli-remote。在中心机用 `cli-remote cli check codex` 对照版本。Codex 的中心机 App Server 与工作机 Exec Server 必须匹配，Lite v0.2.9 要求两端均为 `0.178.0`。系统安装请通过原渠道对齐。托管升级用 `cli-remote cli update codex`。如果要主动对齐到更低版本，请确认目标后使用 `cli-remote cli install codex`。
 2. 在工作机执行 `cli-remote codex doctor`。若显示 `worker runtime: missing`，表示执行包尚未安装。首次启动 Codex 会安装它，之后再检查。
 3. 若显示沙箱受限，查看系统是否允许当前用户使用 bubblewrap 和用户命名空间。可用 `cli-remote doctor --backend codex --full-access` **仅检查**完全访问是否可用。此操作不会更改会话权限。
 4. 只有确信项目和命令可信时，才在新会话中选择完全访问。该模式会关闭沙箱和命令审批。[权限模式](https://github.com/wadaxiyang/cli-remote/wiki/Commands-ZH#mode)
 
 ### Ubuntu 24.04 报 `RTM_NEWADDR`
 
-若 `cli-remote codex doctor` 在配置回环网络时返回 `Operation not permitted`，请在**工作机**核对失败时刻的 AppArmor 日志。确认是用户命名空间限制时，请管理员按 [OpenAI 指南](https://learn.chatgpt.com/docs/sandboxing#prerequisites) 安装系统版 `bubblewrap` 并加载 Ubuntu 的 `bwrap-userns-restrict`。该规则适用于所有调用 `/usr/bin/bwrap` 的程序。保留全局限制和原有审批设置。随后以工作机用户运行以下检查，确认看到 `worker sandbox: ok`。[沙箱诊断](https://github.com/wadaxiyang/cli-remote/blob/v0.2.6/docs/distribution.md#沙箱诊断)
+若 `cli-remote codex doctor` 在配置回环网络时返回 `Operation not permitted`，请在**工作机**核对失败时刻的 AppArmor 日志。确认是用户命名空间限制时，请管理员按 [OpenAI 指南](https://learn.chatgpt.com/docs/sandboxing#prerequisites) 安装系统版 `bubblewrap` 并加载 Ubuntu 的 `bwrap-userns-restrict`。该规则适用于所有调用 `/usr/bin/bwrap` 的程序。保留全局限制和原有审批设置。随后以工作机用户运行以下检查，确认看到 `worker sandbox: ok`。[沙箱诊断](https://github.com/wadaxiyang/cli-remote/blob/v0.2.9/docs/distribution.md#沙箱诊断)
 
 ```sh
 /usr/bin/bwrap --unshare-user --unshare-net --ro-bind / / /bin/true
