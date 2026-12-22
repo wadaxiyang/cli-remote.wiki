@@ -22,7 +22,7 @@ Run `cli-remote` in a terminal for the management menu (Chinese). Use ↑ ↓ an
 
 Install and sign in to the backends you plan to use. Run only the login commands you need.
 
-[CLI v0.2.11](https://github.com/wadaxiyang/cli-remote/blob/v0.2.11/docs/releases/v0.2.11.md) requires Codex `0.178.0` on both machines. Lite syncs the worker execution package. The other tested versions are Claude Code `2.1.354`, the public managed Grok build `1.0.116` and DSH `0.3.0-rc.4`.
+[CLI v0.3.1](https://github.com/wadaxiyang/cli-remote/blob/v0.3.1/docs/releases/v0.3.1.md) requires Codex `0.178.0` on both machines. Lite syncs the worker execution package. The other tested versions are Claude Code `2.1.354`, the public managed Grok build `1.0.116` and DSH `0.3.0-rc.4`.
 
 | Backend | Sign in | cli-remote name |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ For [Claude Linux isolation](https://github.com/wadaxiyang/cli-remote/wiki/Comma
 
 Claude Code 2.1.354 supports Opus 5.6 and Sonnet 5.6. Update Claude Code separately on the center after updating Lite. Once signed in, run `cli-remote models cc --refresh` from the worker project. Availability depends on the account, organization policy and project settings.
 
-The optional [Web plugin](https://github.com/wadaxiyang/cli-remote/blob/v0.2.11/history-web/README.md) shows session history and schedules Claude tasks on the center. Run `cli-remote web passwd` on the center to set the username and password. Scheduling is off by default.
+The optional [Web plugin](https://github.com/wadaxiyang/cli-remote/blob/v0.3.1/history-web/README.md) shows session history and schedules Claude tasks on the center. Run `cli-remote web passwd` on the center to set the username and password. Scheduling is off by default.
 
 ## 3. Bind each worker
 
@@ -81,7 +81,9 @@ In your ACP client, set the executable to `cli-remote`, pass `cc` as the argumen
 
 Run these commands on the worker hosting Paseo Daemon. Install Paseo's own runtime separately.
 
-[Plugin v1.2.5](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.5/paseo-plugin) uses Paseo SDK 0.22.0 and supports Paseo 0.21.5 or later. You can browse models without opening a project. Starting a session requires an absolute project path on the worker.
+[Plugin v1.2.7](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.7/paseo-plugin) uses Paseo SDK 0.22.0 and supports Paseo 0.21.5 or later. You can browse models without opening a project. Starting a session requires an absolute project path on the worker.
+
+Codex auto reviews wait up to 10 minutes by default. Set a timeout in seconds in the plugin settings and follow pending reviews in the chat footer.
 
 ```sh
 paseo daemon config set pluginsEnabled true
