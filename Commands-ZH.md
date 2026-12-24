@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.3.1**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.3.3**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -63,7 +63,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | 工作机 | `cli-remote status --json --host devbox` | 临时查询指定中心机，保留现有绑定。 |
 | 中心机 | `cli-remote workers [--json]` | 列出完整机器 ID、最近联系时间和连接数。 |
 | 中心机 | `cli-remote workers remove <id>` | 移除名册记录。SSH 权限保持不变，再次连接可重新登记。 |
-| 中心机 | `cli-remote web passwd` | 在交互终端设置或重置 Web 账号。输入密码时不回显，保存后所有旧登录失效。 |
+| 中心机 | `cli-remote web passwd` | 在交互终端设置或重置 Web 账号。密码至少 5 个字符，输入时不回显，保存后所有旧登录失效。 |
 | 工作机 | `cli-remote unbind` | 解除绑定并尝试注销。保留本机 ID、项目历史和缓存。 |
 
 ## ACP
@@ -170,7 +170,7 @@ Paseo 插件 v1.2.7 优先使用中心机列表。Codex 和 DSH 沿用各自的�
 
 在运行 Paseo Daemon 的机器上使用 `paseo plugin update cli-remote`。
 
-[v0.3.1 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.3.1/docs/releases/v0.3.1.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
+[v0.3.3 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.3.3/docs/releases/v0.3.3.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
 
 对齐 Claude Code 时先用 `cli-remote cli list` 确认来源。托管版用 `cli-remote cli update cc`。系统版通过原渠道安装 2.1.354。若系统版已启用 Linux 隔离，再执行 `cli-remote runtime init cc --system-version 2.1.354`，空闲重载后执行 `cli-remote runtime check cc`。
 
