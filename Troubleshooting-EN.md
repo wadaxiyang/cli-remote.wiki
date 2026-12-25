@@ -100,7 +100,7 @@ If Claude Linux isolation uses a system installation, verify that the native Cla
 
 The development branch supports checks from the original worker project. Use compatible CLIs, daemon and plugin. In Paseo, open **Session connection → Check Codex session** or run `cli-remote sessions --backend codex` followed by `cli-remote codex recovery <session-id>`.
 
-Only a verified, disconnected, dedicated instance offers **Stop old instance and reopen…**. In a shell, add `--release` to the check command, paste the code on stdin within 60 seconds and reopen the conversation manually. Unfinished work may be lost and pending approvals will expire. Saved history stays available. Check command results before retrying. Leave lock files in place.
+Only a verified, disconnected, dedicated instance offers **Stop old instance and reopen…**. In a shell, run `cli-remote codex recovery <session-id> --release` to stop it immediately, then reopen the conversation manually. Unfinished work may be lost and pending approvals will expire. Saved history stays available. Check command results before retrying. Leave lock files in place.
 
 ## Codex auto review timed out
 

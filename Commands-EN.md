@@ -75,7 +75,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | Worker | `cli-remote cc` | Claude Code. Alias `claude`. Uses the daemon by default. |
 | Worker | `cli-remote codex` | Codex with daemon reconnect support by default. |
-| Worker | `cli-remote codex recovery <session-id>` | Development branch. Check from the original project. Only a disconnected, dedicated instance accepts `--release` with confirmation on stdin. |
+| Worker | `cli-remote codex recovery <session-id>` | Development branch. Check from the original project. Use `--release` to stop a disconnected, dedicated instance immediately. |
 | Worker | `cli-remote codex --direct` | Diagnose SSH reverse forwarding, which the center must allow. |
 | Worker | `cli-remote grok` | Grok Build. Requires the daemon. |
 | Worker | `cli-remote dsh` | DeepSeek Harness using the center account and daemon. |
