@@ -22,7 +22,7 @@ cli-remote --version
 
 先安装并登录需要的后端。只使用其中一家时，仅运行对应的登录命令。
 
-[CLI v0.3.4](https://github.com/wadaxiyang/cli-remote/blob/v0.3.4/docs/releases/v0.3.4.md) 要求中心机和工作机使用 Codex `0.178.0`。工作机执行包由 Lite 同步。其他后端的验证版本为 Claude Code `2.1.354`、Grok 公开托管版 `1.0.116` 和 DSH `0.3.0-rc.4`。
+[CLI v0.3.5](https://github.com/wadaxiyang/cli-remote/blob/v0.3.5/docs/releases/v0.3.5.md) 要求中心机和工作机使用 Codex `0.178.0`。工作机执行包由 Lite 同步。其他后端的验证版本为 Claude Code `2.1.354`、Grok 公开托管版 `1.0.116` 和 DSH `0.3.0-rc.4`。
 
 | 后端 | 登录命令 | cli-remote 名称 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ cli-remote cli list
 
 Claude Code 2.1.354 支持 Opus 5.6 和 Sonnet 5.6。升级 Lite 后仍需在中心机单独更新 Claude Code。登录后，在工作机项目目录运行 `cli-remote models cc --refresh`。具体可用模型取决于账号、组织策略与项目设置。
 
-可选的 [Web 插件](https://github.com/wadaxiyang/cli-remote/blob/v0.3.4/history-web/README.md)支持查看会话历史和配置 Claude 夜间任务。在中心机运行 `cli-remote web passwd` 设置账号和密码。密码至少 5 个字符。创建任务时可填写中心机已有目录或留空使用独立目录。联网检索和自动调度默认关闭。
+可选的 [Web 插件](https://github.com/wadaxiyang/cli-remote/blob/v0.3.5/history-web/README.md)支持查看会话历史和配置 Claude 夜间任务。在中心机运行 `cli-remote web passwd` 设置账号和密码。密码至少 5 个字符。创建任务时可填写中心机已有目录或留空使用独立目录。联网检索和自动调度默认关闭。
 
 ## 3. 在每台工作机上绑定
 
@@ -81,7 +81,7 @@ cli-remote usage cc
 
 在运行 Paseo Daemon 的工作机上执行。Paseo 自身需要的运行环境单独安装。
 
-[插件 v1.2.7](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.7/paseo-plugin) 使用 Paseo SDK 0.22.0，最低支持 Paseo 0.21.5。没有打开项目时可浏览模型，启动会话需要工作机上的绝对项目路径。
+[插件 v1.2.8](https://github.com/wadaxiyang/cli-remote/tree/paseo-plugin-v1.2.8/paseo-plugin) 使用 Paseo SDK 0.22.0，最低支持 Paseo 0.21.5。没有打开项目时可浏览模型，启动会话需要工作机上的绝对项目路径。
 
 Codex 自动审批默认等待 10 分钟。可在插件设置里按秒调整超时，在聊天底部查看等待进度。
 

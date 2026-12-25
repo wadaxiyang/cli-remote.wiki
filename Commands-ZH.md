@@ -1,6 +1,6 @@
 [首页](https://github.com/wadaxiyang/cli-remote/wiki/Home) · **简体中文** / [English](https://github.com/wadaxiyang/cli-remote/wiki/Commands-EN) · [快速开始](https://github.com/wadaxiyang/cli-remote/wiki/Getting-Started-ZH) · [故障排查](https://github.com/wadaxiyang/cli-remote/wiki/Troubleshooting-ZH)
 
-适用于 **cli-remote v0.3.4**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
+适用于 **cli-remote v0.3.5**。用 `Ctrl+F` 或 `⌘F` 搜索命令名。`[]` 表示可选参数，`<>` 表示替换值，输入时去掉括号。`devbox` 是中心机的 SSH 别名。
 
 [绑定与状态](#init) · [启动与权限](#acp) · [模型与思考强度](#models) · [额度与会话](#usage) · [诊断](#doctor) · [更新本体](#update) · [托管 CLI](#cli) · [服务](#daemon) · [清理](#cleanup) · [环境变量](#environment)
 
@@ -75,7 +75,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | 工作机 | `cli-remote cc` | Claude Code，别名 `claude`，默认使用守护进程。 |
 | 工作机 | `cli-remote codex` | Codex 默认守护模式，支持断线重连。 |
-| 工作机 | `cli-remote codex recovery <session-id>` | 开发分支。在原项目检查归属和连接状态。加上 `--release` 可直接结束已断开的独占实例。 |
+| 工作机 | `cli-remote codex recovery <session-id>` | 在原项目检查归属和连接状态。加上 `--release` 可直接结束已断开的独占实例。 |
 | 工作机 | `cli-remote codex --direct` | 排障用 SSH 反向转发，需要中心机允许转发。 |
 | 工作机 | `cli-remote grok` | Grok Build，要求守护进程。 |
 | 工作机 | `cli-remote dsh` | DeepSeek Harness，使用中心机账号和守护进程。 |
@@ -111,7 +111,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 
 中心机合并同一范围内的并发请求，列表缓存 5 分钟。Claude 按工作机、项目和有效设置隔离，Grok 在同一中心机共享。临时故障会自动重试一次。如果仍失败，可能返回 10 分钟内的旧结果并标注 `STALE`。JSON 中查看 `observedAt` 和 `staleReason`。登录失效会直接报错。
 
-Paseo 插件 v1.2.7 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
+Paseo 插件 v1.2.8 优先使用中心机列表。Codex 和 DSH 沿用各自的模型选择方式。
 
 ## usage
 
@@ -137,7 +137,7 @@ Paseo 插件 v1.2.7 优先使用中心机列表。Codex 和 DSH 沿用各自的�
 
 在 Paseo 中选择 **导入会话** 恢复历史。`sessions` 的会话 ID、`workers` 的机器 ID 和 `daemon status` 的实例 ID 用途不同。
 
-在工作机运行 `cli-remote connections --json --watch` 查看重试。守护模式的 `nextAttemptAt` 表示下次连接尝试时间，Codex 的 `upstreamRetry.retryAt` 表示上游下次重试时间，均为 Unix 毫秒时间戳。无法确定时可省略。Paseo 插件 v1.2.7 优先显示 SSH 断线，恢复后再显示上游状态。
+在工作机运行 `cli-remote connections --json --watch` 查看重试。守护模式的 `nextAttemptAt` 表示下次连接尝试时间，Codex 的 `upstreamRetry.retryAt` 表示上游下次重试时间，均为 Unix 毫秒时间戳。无法确定时可省略。Paseo 插件 v1.2.8 优先显示 SSH 断线，恢复后再显示上游状态。
 
 自动审批期间，`autoReview.count` 为等待数量，`autoReview.since` 为工作机最早观察到的开始时间，`autoReview.timeoutMs` 为每项审批的时限。最近一次结果见 `lastAutoReview`。
 
@@ -172,7 +172,7 @@ Paseo 插件 v1.2.7 优先使用中心机列表。Codex 和 DSH 沿用各自的�
 
 在运行 Paseo Daemon 的机器上使用 `paseo plugin update cli-remote`。
 
-[v0.3.4 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.3.4/docs/releases/v0.3.4.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
+[v0.3.5 升级步骤](https://github.com/wadaxiyang/cli-remote/blob/v0.3.5/docs/releases/v0.3.5.md)。中心机运行 `cli-remote cli list` 检查来源。托管 Codex 运行 `cli-remote cli update codex`，系统安装请通过原安装渠道对齐到 `0.178.0`。两端可分别对比 `cli-remote --build-id` 与本机 `cli-remote status --json` 的 `buildId`，确认启动文件和生效程序一致。已安装的中心机 History Web 随 Lite 更新。
 
 对齐 Claude Code 时先用 `cli-remote cli list` 确认来源。托管版用 `cli-remote cli update cc`。系统版通过原渠道安装 2.1.354。若系统版已启用 Linux 隔离，再执行 `cli-remote runtime init cc --system-version 2.1.354`，空闲重载后执行 `cli-remote runtime check cc`。
 
