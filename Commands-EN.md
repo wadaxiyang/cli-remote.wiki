@@ -36,6 +36,7 @@ cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
+cli-remote codex recovery <session-id> [--host <host>] [--release] [--json]
 cli-remote codex [--host <host>] [--daemon | --direct] [--mode <mode> | --full-access] [doctor]
 cli-remote cc [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote cc [--host <host>] --cli <claude arguments...>
@@ -74,6 +75,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | Worker | `cli-remote cc` | Claude Code. Alias `claude`. Uses the daemon by default. |
 | Worker | `cli-remote codex` | Codex with daemon reconnect support by default. |
+| Worker | `cli-remote codex recovery <session-id>` | Development branch. Check from the original project. Only a disconnected, dedicated instance accepts `--release` with confirmation on stdin. |
 | Worker | `cli-remote codex --direct` | Diagnose SSH reverse forwarding, which the center must allow. |
 | Worker | `cli-remote grok` | Grok Build. Requires the daemon. |
 | Worker | `cli-remote dsh` | DeepSeek Harness using the center account and daemon. |

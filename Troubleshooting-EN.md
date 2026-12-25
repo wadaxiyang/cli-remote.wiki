@@ -96,6 +96,12 @@ Run `cli-remote connections` on the worker to check approvals, last contact, dis
 
 If Claude Linux isolation uses a system installation, verify that the native Claude binary reports 2.1.354. Register it with `cli-remote runtime init cc --system-version 2.1.354`, then run `cli-remote runtime check cc`. Preserve the isolated directory and login.
 
+## Codex session in use
+
+The development branch supports checks from the original worker project. Use compatible CLIs, daemon and plugin. In Paseo, open **Session connection → Check Codex session** or run `cli-remote sessions --backend codex` followed by `cli-remote codex recovery <session-id>`.
+
+Only a verified, disconnected, dedicated instance offers **Stop old instance and reopen…**. In a shell, add `--release` to the check command, paste the code on stdin within 60 seconds and reopen the conversation manually. Unfinished work may be lost and pending approvals will expire. Saved history stays available. Check command results before retrying. Leave lock files in place.
+
 ## Codex auto review timed out
 
 Check the wait and limit in the Paseo chat footer and the last decision in **Session connection**. When Codex is busy, the review deadline can expire before a retry. Each review defaults to 10 minutes. Set **Codex auto review timeout (seconds)** to `900` in plugin settings for the next session launch or resume. Other ACP clients can set `CLI_REMOTE_CODEX_AUTO_REVIEW_TIMEOUT_MS=900000` on the worker. If execution is uncertain, check the worker before trying again.

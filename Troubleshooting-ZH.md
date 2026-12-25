@@ -96,6 +96,12 @@ v0.3.4 的 Claude Code 验证版本为 `2.1.354`。每次升级从上一组实�
 
 如果使用系统安装的 Claude Code 并启用了 Linux 隔离，确认原生程序为 2.1.354 后，运行 `cli-remote runtime init cc --system-version 2.1.354` 重新登记版本，再运行 `cli-remote runtime check cc`。保留原有隔离目录与登录状态。
 
+## Codex 会话被占用
+
+开发分支支持从原工作机的原项目检查旧实例。两端 CLI、守护进程和插件都需支持此功能。打开 Paseo 的 **会话连接 → 检查 Codex 会话**，或在终端运行 `cli-remote sessions --backend codex` 后执行 `cli-remote codex recovery <session-id>`。
+
+仅当目标独占实例已断开，才可以选择 **结束旧实例并恢复对话…**。也可给检查命令加上 `--release`，在 60 秒内从标准输入粘贴确认码，再手动重新打开对话。未完成的工作可能丢失，待审批请求会失效。保留已保存的历史。请先检查执行结果，避免重发。在线、共享或归属不明时不能释放。不要删除锁文件。
+
 ## Codex 自动审批超时
 
 在 Paseo 聊天底部查看等待时间和上限，在 **cli-remote · 会话连接** 查看最近一次审批结果。上游繁忙时，自动审批可能在重试前超时。默认每次等待 10 分钟。可在插件设置将 **Codex 自动审批超时（秒）** 改为 `900`，下次打开或恢复会话时生效。其他 ACP 客户端可在工作机设置 `CLI_REMOTE_CODEX_AUTO_REVIEW_TIMEOUT_MS=900000`。执行结果不明确时先核对工作机上的实际状态。

@@ -36,6 +36,7 @@ cli-remote models grok [--host <host>] [--json] [--refresh]
 cli-remote usage [cc|codex|grok|dsh] [--host <host>] [--json] [--refresh]
 cli-remote dsh [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote grok [--host <host>] [--daemon] [--mode <mode>] [doctor]
+cli-remote codex recovery <session-id> [--host <host>] [--release] [--json]
 cli-remote codex [--host <host>] [--daemon | --direct] [--mode <mode> | --full-access] [doctor]
 cli-remote cc [--host <host>] [--daemon] [--mode <mode>] [doctor]
 cli-remote cc [--host <host>] --cli <claude arguments...>
@@ -74,6 +75,7 @@ cli-remote daemon <install|uninstall|status|kill <id>|stop>
 | --- | --- | --- |
 | 工作机 | `cli-remote cc` | Claude Code，别名 `claude`，默认使用守护进程。 |
 | 工作机 | `cli-remote codex` | Codex 默认守护模式，支持断线重连。 |
+| 工作机 | `cli-remote codex recovery <session-id>` | 开发分支。在原项目检查归属和连接状态。仅已断开的独占实例可用 `--release` 并从标准输入确认。 |
 | 工作机 | `cli-remote codex --direct` | 排障用 SSH 反向转发，需要中心机允许转发。 |
 | 工作机 | `cli-remote grok` | Grok Build，要求守护进程。 |
 | 工作机 | `cli-remote dsh` | DeepSeek Harness，使用中心机账号和守护进程。 |
